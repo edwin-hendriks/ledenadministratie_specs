@@ -1,0 +1,16 @@
+process 'Evenement wijzigen' with key evenement.wijzigen
+
+results in:
+    "evenement is gewijzigd"
+
+"evenement is gewijzigd" =
+    for EVENEMENT = "gekozen evenement" applies:
+        EVENEMENT.titel                       = input from EVENEMENT_COORDINATOR default current EVENEMENT.titel
+        and EVENEMENT.start                   = input from EVENEMENT_COORDINATOR default current EVENEMENT.start
+        and EVENEMENT.einde                   = input from EVENEMENT_COORDINATOR default current EVENEMENT.einde
+        and EVENEMENT.bedrag                  = input from EVENEMENT_COORDINATOR default current EVENEMENT.bedrag
+        and EVENEMENT.per                     = input from EVENEMENT_COORDINATOR default current EVENEMENT.per
+        and EVENEMENT.kan_gefactureerd_worden = input from EVENEMENT_COORDINATOR default current EVENEMENT.kan_gefactureerd_worden
+
+"gekozen evenement" =
+    input from EVENEMENT_COORDINATOR chosen from EVENEMENTEN[not current kan_gefactureerd_worden] labeled 'evenement'

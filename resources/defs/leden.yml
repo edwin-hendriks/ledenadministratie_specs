@@ -1,0 +1,213 @@
+lists:
+  - key:    leden
+    entity: LID
+    detail: lid
+    label:  Leden
+    roles:
+      - penningmeester
+      - secretaris
+    filter: einde_lidmaatschap > current_date()
+    sort:   achternaam ascending
+    search:
+      - nummer
+      - voornaam        
+      - achternaam      
+      - tussenvoegsel     
+      - straat          
+      - huisnummer      
+      - postcode        
+      - plaats          
+      - telefoon_1      
+      - telefoon_2      
+      - BEHEERDER.email_address
+      - bedrijfsnaam
+      - bondsnr
+      - betalingsperiode
+      - interne_opmerking
+    fields: &ledenvelden
+      - key  : nummer
+        path : nummer
+        label: nummer
+      - key  : aanhef
+        path : aanhef
+        label: aanhef
+      - key  : voornaam
+        path : voornaam
+        label: voornaam
+      - key  : tussenvoegsel
+        path : tussenvoegsel
+        label: tussenvoegsel
+      - key  : achternaam
+        path : achternaam
+        label: achternaam
+      - key  : straat
+        path : straat
+        label: straat
+      - key  : huisnummer
+        path : huisnummer
+        label: huisnummer
+      - key  : postcode
+        path : postcode
+        label: postcode
+      - key  : plaats
+        path : plaats
+        label: plaats
+      - key  : telefoon_1
+        path : telefoon_1
+        label: telefoon 1
+      - key  : telefoon_2
+        path : telefoon_2
+        label: telefoon 2
+      - key  : email_address
+        path : BEHEERDER.email_address
+        label: e-mailadres
+      - key  : bedrijfsnaam
+        path : bedrijfsnaam
+        label: bedrijfsnaam
+      - key  : geboortedatum
+        path : geboortedatum
+        label: geboortedatum
+      - key  : bondsnr
+        path : bondsnr
+        label: bondsnr
+      - key  : start_lidmaatschap
+        path : start_lidmaatschap
+        label: start lidmaatschap
+      - key  : einde_lidmaatschap
+        path : einde_lidmaatschap
+        label: einde lidmaatschap
+      - key  : is_gepauzeerd
+        path : is_gepauzeerd
+        label: gepauzeerd
+      - key  : betalingsperiode
+        path : betalingsperiode
+        label: betalingsperiode
+      - key  : IBAN
+        path : IBAN
+        label: IBAN
+      - key  : te_name_van_iban
+        path : te_name_van_iban
+        label: te_name_van_iban
+      - key  : inschrijving_gefactureerd
+        path : inschrijving_gefactureerd
+        label: inschrijving_gefactureerd
+      - key  : akkoord
+        path : akkoord
+        label: akkoord
+      - key  : interne_opmerking
+        path : interne_opmerking
+        label: interne opmerking
+      - key  : afwijkende_contributie
+        path : afwijkende_contributie
+        label: afwijkende contributie
+      - key  : aangemeld_per
+        path : aangemeld_per
+        label: aangemeld per
+      - key  : aangemaakt
+        path : created_at
+        label: aangemaakt
+      - key  : aangemaakt_door
+        path : CREATOR
+        label: aangemaakt door
+      - key  : gewijzigd
+        path : modified_at
+        label: gewijzigd
+      - key  : gewijzigd_door
+        path : MODIFIER
+        label: gewijzigd door
+
+details:
+  - key:    lid
+    label:  Lid details
+    entity: LID
+    roles:
+      - penningmeester
+      - secretaris
+    sections:
+      - key:   lid_details
+        type:  group
+        label: Lid details
+        fields: *ledenvelden
+      - key:   aangemelde_evenementen
+        type:  list
+        label: aangemelde evenementen
+        path:  AANMELDINGEN
+        fields:
+          - key:   evenement_titel
+            path: EVENEMENT.titel
+            label: evenement
+          - key:   evenement_start
+            path: EVENEMENT.start
+            label: start
+          - key:   evenement_einde
+            path: EVENEMENT.einde
+            label: einde
+          - key:   bedrag
+            path: EVENEMENT.bedrag
+            label: bedrag
+          - key:   gefactureerd
+            path:  gefactureerd
+            label: gefactureerd
+          - key:   type
+            path:  type
+            label: vast of reserve
+      - key:    abonnementen_versies
+        type:   list
+        label:  abonnementen (incl. historie)
+        path:   ABONNEMENTEN.VERSIES
+        sort:   start descending
+        fields: 
+          - key  : titel
+            path : ABONNEMENT.titel
+            label: titel
+          - key:   start
+            path:  start
+            label: start
+          - key:   einde
+            path:  einde
+            label: einde
+          - key:   eenmalig_bedrag  
+            path:  eenmalig_bedrag  
+            label: eenmalig bedrag  
+          - key:   jaarbedrag_tot_18
+            path:  jaarbedrag_tot_18
+            label: jaarbedrag tot 18 jr
+          - key:   jaarbedrag       
+            path:  jaarbedrag       
+            label: jaarbedrag regulier
+      - key:   facturen
+        type:  list
+        label: facturen
+        path:  FACTUREN
+        detail: factuur
+        fields:
+          - key  : nummer
+            path : nummer
+            label: nummer
+          - key  : bedrag
+            path : bedrag
+            label: bedrag
+          - key  : omschrijving
+            path : omschrijving
+            label: omschrijving
+          - key  : bestand
+            path : bestand
+            label: bestand
+
+    links:
+      - key  : Nieuw_lid
+        ref  : process:lid.aanmelden
+        label: Aanmelding nieuw lid
+        icon : PersonAddSharp
+      - key  : Wijziging_lid
+        ref  : process:lid.wijzigen
+        label: wijzigen gegevens
+        icon : Edit
+        submit: 
+          lid: "this"
+      - key  : gebruikersgegevens_wijzigingen
+        ref  : process:system.user.edit
+        label: gebruikersgegevens incl. email wijzigingen
+        icon : ManageAccounts
+        submit: 
+          userToEdit: "this.BEHEERDER"

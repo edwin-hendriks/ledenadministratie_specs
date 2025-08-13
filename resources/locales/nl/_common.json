@@ -1,0 +1,601 @@
+{
+  "common": {
+    "application_name": "ledenadministratie",
+    "categories": {
+      "aanmelden": "aanmelden",
+      "abonnement": "abonnement",
+      "add": "toevoegen",
+      "beheerder": "beheerder",
+      "creeren": "creëren",
+      "edit": "aanpassen",
+      "edit_my_user": "mijn gebruiker aanpassen",
+      "evenement": "evenement",
+      "exporteren": "exporteren",
+      "facturatie": "facturatie",
+      "factureren": "factureren",
+      "lid": "lid",
+      "losse_factuur": "losse factuur",
+      "nieuw": "nieuw",
+      "normaal": "normaal",
+      "parameters": "parameters",
+      "registreren": "registreren",
+      "settings": "instellingen",
+      "system": "systeem",
+      "uitschrijven": "uitschrijven",
+      "update": "aanpassen",
+      "user": "gebruiker",
+      "verstuur_opnieuw": "verstuur opnieuw",
+      "verwerken_betalingen": "verwerken betalingen",
+      "wijzig_factuur": "wijzig factuur",
+      "wijzig_mijn_leden": "wijzig mijn leden",
+      "wijzigen": "wijzigen"
+    },
+    "actors": {
+
+    },
+    "labels": {
+
+    },
+    "values": {
+
+    },
+    "links": {
+
+    },
+    "errors": {
+
+    }
+  },
+  "menu": {
+    "workflow": "Taken",
+    "leden": "leden",
+    "financien": "financiën",
+    "overig": "overig"
+  },
+  "views": {
+    "lists.abonnement_versies": {
+      "title": "abonnement versies",
+      "short_title": "abonnement versies",
+      "links": {
+
+      },
+      "labels": {
+        "eenmalig_bedrag": "eenmalig bedrag",
+        "einde": "einde",
+        "jaarbedrag": "jaarbedrag",
+        "jaarbedrag_tot_18": "jaarbedrag tot 18",
+        "start": "start",
+        "titel": "titel"
+      }
+    },
+    "details.abonnement_versie": {
+      "title": "abonnement versie",
+      "short_title": "abonnement versie",
+      "links": {
+        "process.abonnement.wijzigen": "abonnement wijzigen"
+      },
+      "labels": {
+        "achternaam": "achternaam",
+        "eenmalig_bedrag": "eenmalig bedrag",
+        "einde": "einde",
+        "jaarbedrag": "jaarbedrag",
+        "jaarbedrag_tot_18": "jaarbedrag tot 18",
+        "nummer": "nummer",
+        "start": "start",
+        "titel": "titel",
+        "tussenvoegsel": "tussenvoegsel",
+        "voornaam": "voornaam"
+      }
+    },
+    "lists.evenementen": {
+      "title": "evenementen",
+      "short_title": "evenementen",
+      "links": {
+
+      },
+      "labels": {
+        "bedrag": "bedrag",
+        "einde": "eind",
+        "start": "start",
+        "titel": "titel"
+      }
+    },
+    "details.evenement": {
+      "title": "evenement details",
+      "short_title": "evenement details",
+      "links": {
+        "Nieuw_evenement": "nieuw evenement maken",
+        "Wijzig_evenement": "evenement wijzigen"
+      },
+      "labels": {
+        "bedrag": "bedrag",
+        "einde": "eind",
+        "lid_achternaam": "achternaam",
+        "lid_tussenvoegsel": "voorvoegsel",
+        "lid_voornaam": "voornaam",
+        "start": "start",
+        "titel": "titel",
+        "type": "vast-of-reserve"
+      }
+    },
+    "lists.facturen": {
+      "title": "facturen",
+      "short_title": "facturen",
+      "links": {
+
+      },
+      "labels": {
+        "achternaam": "achternaam",
+        "bedrag": "bedrag",
+        "bestand": "bestand",
+        "betaald": "betaald",
+        "datum": "datum",
+        "interne_opmerking": "interne opmerking",
+        "nummer": "nummer",
+        "omschrijving": "omschrijving",
+        "tussenvoegsel": "tussenvoegsel",
+        "verval_datum": "vervalt",
+        "voornaam": "voornaam"
+      }
+    },
+    "details.factuur": {
+      "title": "factuur details",
+      "short_title": "factuur details",
+      "links": {
+        "wijziging_factuur": "wijzigen factuur",
+        "facturatie_verstuur_opnieuw": "verstuur factuur opnieuw"
+      },
+      "labels": {
+        "aantal": "aantal eenheden",
+        "achternaam": "achternaam",
+        "bedrag": "bedrag",
+        "bestand": "bestand",
+        "betaald": "betaald",
+        "datum": "datum",
+        "eenheid": "eenheid",
+        "interne_opmerking": "interne opmerking",
+        "nummer": "nummer",
+        "omschrijving": "omschrijving",
+        "prijs_per_eenheid": "prijs per eenheid",
+        "tussenvoegsel": "tussenvoegsel",
+        "verval_datum": "vervalt",
+        "voornaam": "voornaam"
+      }
+    },
+    "lists.leden": {
+      "title": "leden",
+      "short_title": "leden",
+      "links": {
+
+      },
+      "labels": {
+        "IBAN": "{IBAN}",
+        "aangemaakt": "aangemaakt",
+        "aangemaakt_door": "aangemaakt door",
+        "aangemeld_per": "aangemeld per",
+        "aanhef": "aanhef",
+        "achternaam": "achternaam",
+        "afwijkende_contributie": "afwijkende contributie",
+        "akkoord": "akkoord",
+        "bedrijfsnaam": "bedrijfsnaam",
+        "betalingsperiode": "betalingsperiode",
+        "bondsnr": "bondsnr",
+        "einde_lidmaatschap": "einde lidmaatschap",
+        "email_address": "e-mailadres",
+        "geboortedatum": "geboortedatum",
+        "gewijzigd": "gewijzigd",
+        "gewijzigd_door": "gewijzigd door",
+        "huisnummer": "huisnummer",
+        "inschrijving_gefactureerd": "inschrijving gefactureerd",
+        "interne_opmerking": "interne opmerking",
+        "is_gepauzeerd": "gepauzeerd",
+        "nummer": "nummer",
+        "plaats": "plaats",
+        "postcode": "postcode",
+        "start_lidmaatschap": "start lidmaatschap",
+        "straat": "straat",
+        "te_name_van_iban": "te name van iban",
+        "telefoon_1": "telefoon 1",
+        "telefoon_2": "telefoon 2",
+        "tussenvoegsel": "tussenvoegsel",
+        "voornaam": "voornaam"
+      }
+    },
+    "details.lid": {
+      "title": "lid details",
+      "short_title": "lid details",
+      "links": {
+        "Nieuw_lid": "aanmelding nieuw lid",
+        "Wijziging_lid": "wijzigen gegevens",
+        "gebruikersgegevens_wijzigingen": "gebruikersgegevens incl. email wijzigingen"
+      },
+      "labels": {
+        "IBAN": "{IBAN}",
+        "aangemaakt": "aangemaakt",
+        "aangemaakt_door": "aangemaakt door",
+        "aangemeld_per": "aangemeld per",
+        "aanhef": "aanhef",
+        "achternaam": "achternaam",
+        "afwijkende_contributie": "afwijkende contributie",
+        "akkoord": "akkoord",
+        "bedrag": "bedrag",
+        "bedrijfsnaam": "bedrijfsnaam",
+        "bestand": "bestand",
+        "betalingsperiode": "betalingsperiode",
+        "bondsnr": "bondsnr",
+        "eenmalig_bedrag": "eenmalig bedrag",
+        "einde": "einde",
+        "einde_lidmaatschap": "einde lidmaatschap",
+        "email_address": "e-mailadres",
+        "evenement_einde": "einde",
+        "evenement_start": "start",
+        "evenement_titel": "evenement",
+        "geboortedatum": "geboortedatum",
+        "gefactureerd": "gefactureerd",
+        "gewijzigd": "gewijzigd",
+        "gewijzigd_door": "gewijzigd door",
+        "huisnummer": "huisnummer",
+        "inschrijving_gefactureerd": "inschrijving gefactureerd",
+        "interne_opmerking": "interne opmerking",
+        "is_gepauzeerd": "gepauzeerd",
+        "jaarbedrag": "jaarbedrag regulier",
+        "jaarbedrag_tot_18": "jaarbedrag tot 18 jr",
+        "nummer": "nummer",
+        "omschrijving": "omschrijving",
+        "plaats": "plaats",
+        "postcode": "postcode",
+        "start": "start",
+        "start_lidmaatschap": "start lidmaatschap",
+        "straat": "straat",
+        "te_name_van_iban": "te name van iban",
+        "telefoon_1": "telefoon 1",
+        "telefoon_2": "telefoon 2",
+        "titel": "titel",
+        "tussenvoegsel": "tussenvoegsel",
+        "type": "vast of reserve",
+        "voornaam": "voornaam"
+      }
+    },
+    "lists.mijn_facturen": {
+      "title": "mijn facturen",
+      "short_title": "mijn facturen",
+      "links": {
+
+      },
+      "labels": {
+        "achternaam": "achternaam",
+        "bedrag": "bedrag",
+        "bestand": "bestand",
+        "betaald": "betaald",
+        "datum": "datum",
+        "nummer": "nummer",
+        "omschrijving": "omschrijving",
+        "tussenvoegsel": "tussenvoegsel",
+        "verval_datum": "vervalt",
+        "voornaam": "voornaam"
+      }
+    },
+    "details.mijn_factuur": {
+      "title": "factuur details",
+      "short_title": "factuur details",
+      "links": {
+
+      },
+      "labels": {
+        "aantal": "aantal eenheden",
+        "achternaam": "achternaam",
+        "bedrag": "bedrag",
+        "bestand": "bestand",
+        "betaald": "betaald",
+        "datum": "datum",
+        "eenheid": "eenheid",
+        "nummer": "nummer",
+        "omschrijving": "omschrijving",
+        "prijs_per_eenheid": "prijs per eenheid",
+        "tussenvoegsel": "tussenvoegsel",
+        "verval_datum": "vervalt",
+        "voornaam": "voornaam"
+      }
+    },
+    "lists.mijn_leden_gegevens": {
+      "title": "mijn leden",
+      "short_title": "mijn leden",
+      "links": {
+
+      },
+      "labels": {
+        "IBAN": "{IBAN}",
+        "aangemeld_per": "aangemeld per",
+        "aanhef": "aanhef",
+        "achternaam": "achternaam",
+        "bedrijfsnaam": "bedrijfsnaam",
+        "betalingsperiode": "betalingsperiode",
+        "bondsnr": "bondsnr",
+        "einde_lidmaatschap": "einde lidmaatschap",
+        "email_address": "e-mailadres",
+        "geboortedatum": "geboortedatum",
+        "huisnummer": "huisnummer",
+        "inschrijving_gefactureerd": "inschrijving gefactureerd",
+        "nummer": "nummer",
+        "plaats": "plaats",
+        "postcode": "postcode",
+        "start_lidmaatschap": "start lidmaatschap",
+        "straat": "straat",
+        "te_name_van_iban": "te name van iban",
+        "telefoon_1": "telefoon 1",
+        "telefoon_2": "telefoon 2",
+        "tussenvoegsel": "tussenvoegsel",
+        "voornaam": "voornaam"
+      }
+    },
+    "details.mijn_lid_gegevens": {
+      "title": "lid details",
+      "short_title": "lid details",
+      "links": {
+        "Nieuw_lid": "aanmelding nieuw lid",
+        "wijzig_mijn_leden": "wijzigen gegevens",
+        "Uitgeschreven_lid": "uitschrijven lid",
+        "aanmelden_evenement": "aanmelden evenement"
+      },
+      "labels": {
+        "IBAN": "{IBAN}",
+        "aangemeld_per": "aangemeld per",
+        "aanhef": "aanhef",
+        "achternaam": "achternaam",
+        "bedrag": "bedrag",
+        "bedrijfsnaam": "bedrijfsnaam",
+        "bestand": "bestand",
+        "betalingsperiode": "betalingsperiode",
+        "bondsnr": "bondsnr",
+        "eenmalig_bedrag": "eenmalig bedrag",
+        "einde": "einde",
+        "einde_lidmaatschap": "einde lidmaatschap",
+        "email_address": "e-mailadres",
+        "evenement_einde": "einde",
+        "evenement_start": "start",
+        "evenement_titel": "evenement",
+        "geboortedatum": "geboortedatum",
+        "gefactureerd": "gefactureerd",
+        "huisnummer": "huisnummer",
+        "inschrijving_gefactureerd": "inschrijving gefactureerd",
+        "jaarbedrag": "jaarbedrag regulier",
+        "jaarbedrag_tot_18": "jaarbedrag tot 18 jr",
+        "nummer": "nummer",
+        "omschrijving": "omschrijving",
+        "plaats": "plaats",
+        "postcode": "postcode",
+        "start": "start",
+        "start_lidmaatschap": "start lidmaatschap",
+        "straat": "straat",
+        "te_name_van_iban": "te name van iban",
+        "telefoon_1": "telefoon 1",
+        "telefoon_2": "telefoon 2",
+        "titel": "titel",
+        "tussenvoegsel": "tussenvoegsel",
+        "type": "vast of reserve",
+        "voornaam": "voornaam"
+      }
+    },
+    "lists.oude_leden": {
+      "title": "oude leden",
+      "short_title": "oude leden",
+      "links": {
+
+      },
+      "labels": {
+        "IBAN": "{IBAN}",
+        "aangemaakt": "aangemaakt",
+        "aangemaakt_door": "aangemaakt door",
+        "aangemeld_per": "aangemeld per",
+        "aanhef": "aanhef",
+        "achternaam": "achternaam",
+        "bedrijfsnaam": "bedrijfsnaam",
+        "betalingsperiode": "betalingsperiode",
+        "bondsnr": "bondsnr",
+        "einde_lidmaatschap": "einde lidmaatschap",
+        "email_address": "e-mailadres",
+        "geboortedatum": "geboortedatum",
+        "gewijzigd": "gewijzigd",
+        "gewijzigd_door": "gewijzigd door",
+        "huisnummer": "huisnummer",
+        "inschrijving_gefactureerd": "inschrijving gefactureerd",
+        "interne_opmerking": "interne opmerking",
+        "nummer": "nummer",
+        "plaats": "plaats",
+        "postcode": "postcode",
+        "start_lidmaatschap": "start lidmaatschap",
+        "straat": "straat",
+        "te_name_van_iban": "te name van iban",
+        "telefoon_1": "telefoon 1",
+        "telefoon_2": "telefoon 2",
+        "tussenvoegsel": "tussenvoegsel",
+        "voornaam": "voornaam"
+      }
+    },
+    "details.oud_lid": {
+      "title": "oud lid details",
+      "short_title": "oud lid details",
+      "links": {
+        "Nieuw_lid": "aanmelding nieuw lid",
+        "Wijziging_lid": "wijzigen gegevens"
+      },
+      "labels": {
+        "IBAN": "{IBAN}",
+        "aangemaakt": "aangemaakt",
+        "aangemaakt_door": "aangemaakt door",
+        "aangemeld_per": "aangemeld per",
+        "aanhef": "aanhef",
+        "achternaam": "achternaam",
+        "bedrag": "bedrag",
+        "bedrijfsnaam": "bedrijfsnaam",
+        "bestand": "bestand",
+        "betalingsperiode": "betalingsperiode",
+        "bondsnr": "bondsnr",
+        "eenmalig_bedrag": "eenmalig bedrag",
+        "einde": "einde",
+        "einde_lidmaatschap": "einde lidmaatschap",
+        "email_address": "e-mailadres",
+        "evenement_einde": "einde",
+        "evenement_start": "start",
+        "evenement_titel": "evenement",
+        "geboortedatum": "geboortedatum",
+        "gefactureerd": "gefactureerd",
+        "gewijzigd": "gewijzigd",
+        "gewijzigd_door": "gewijzigd door",
+        "huisnummer": "huisnummer",
+        "inschrijving_gefactureerd": "inschrijving gefactureerd",
+        "interne_opmerking": "interne opmerking",
+        "jaarbedrag": "jaarbedrag regulier",
+        "jaarbedrag_tot_18": "jaarbedrag tot 18 jr",
+        "nummer": "nummer",
+        "omschrijving": "omschrijving",
+        "plaats": "plaats",
+        "postcode": "postcode",
+        "start": "start",
+        "start_lidmaatschap": "start lidmaatschap",
+        "straat": "straat",
+        "te_name_van_iban": "te name van iban",
+        "telefoon_1": "telefoon 1",
+        "telefoon_2": "telefoon 2",
+        "titel": "titel",
+        "tussenvoegsel": "tussenvoegsel",
+        "type": "vast of reserve",
+        "voornaam": "voornaam"
+      }
+    },
+    "lists.parameters": {
+      "title": "parameters",
+      "short_title": "parameters",
+      "links": {
+
+      },
+      "labels": {
+        "description": "omschrijving",
+        "end": "einde",
+        "is_safe_to_change": "kan veilig aangepast worden",
+        "name": "naam",
+        "start": "start",
+        "value": "waarde"
+      }
+    },
+    "details.parameter": {
+      "title": "parameter",
+      "short_title": "parameter",
+      "links": {
+        "process.settings.parameters.update": "parameters aanpassen"
+      },
+      "labels": {
+        "description": "omschrijving",
+        "end": "end",
+        "is_safe_to_change": "kan veilig aangepast worden",
+        "name": "naam",
+        "start": "start",
+        "value": "waarde"
+      }
+    },
+    "lists.users": {
+      "title": "gebruikers",
+      "short_title": "gebruikers",
+      "links": {
+
+      },
+      "labels": {
+        "email_address": "email-adres",
+        "family_name": "achternaam",
+        "given_name": "voornaam",
+        "mobile_number": "telefoonnummer",
+        "username": "gebruikernaam"
+      }
+    },
+    "details.user": {
+      "title": "gebruiker details",
+      "short_title": "gebruiker details",
+      "links": {
+
+      },
+      "labels": {
+        "email_address": "email-adres",
+        "family_name": "achternaam",
+        "given_name": "voornaam",
+        "mobile_number": "telefoonnummer",
+        "username": "gebruikernaam"
+      }
+    },
+    "lists.leden_op_wachtlijst": {
+      "title": "leden op wachtlijst",
+      "short_title": "leden op wachtlijst",
+      "links": {
+
+      },
+      "labels": {
+        "IBAN": "{IBAN}",
+        "aangemaakt": "aangemaakt",
+        "aangemaakt_door": "aangemaakt door",
+        "aangemeld_per": "aangemeld per",
+        "aanhef": "aanhef",
+        "achternaam": "achternaam",
+        "akkoord": "akkoord",
+        "bedrijfsnaam": "bedrijfsnaam",
+        "betalingsperiode": "betalingsperiode",
+        "bondsnr": "bondsnr",
+        "einde_lidmaatschap": "einde lidmaatschap",
+        "email_address": "e-mailadres",
+        "geboortedatum": "geboortedatum",
+        "gewijzigd": "gewijzigd",
+        "gewijzigd_door": "gewijzigd door",
+        "huisnummer": "huisnummer",
+        "interne_opmerking": "interne opmerking",
+        "nummer": "nummer",
+        "plaats": "plaats",
+        "postcode": "postcode",
+        "start_lidmaatschap": "start lidmaatschap",
+        "straat": "straat",
+        "te_name_van_iban": "te name van iban",
+        "telefoon_1": "telefoon 1",
+        "telefoon_2": "telefoon 2",
+        "tussenvoegsel": "tussenvoegsel",
+        "voornaam": "voornaam"
+      }
+    },
+    "details.lid_op_wachtlijst": {
+      "title": "lid op wachtlijst",
+      "short_title": "lid op wachtlijst",
+      "links": {
+        "Nieuw_lid": "aanmelding nieuw lid",
+        "Wijziging_lid": "wijzigen gegevens"
+      },
+      "labels": {
+        "IBAN": "{IBAN}",
+        "aangemaakt": "aangemaakt",
+        "aangemaakt_door": "aangemaakt door",
+        "aangemeld_per": "aangemeld per",
+        "aanhef": "aanhef",
+        "achternaam": "achternaam",
+        "akkoord": "akkoord",
+        "bedrijfsnaam": "bedrijfsnaam",
+        "betalingsperiode": "betalingsperiode",
+        "bondsnr": "bondsnr",
+        "einde_lidmaatschap": "einde lidmaatschap",
+        "email_address": "e-mailadres",
+        "geboortedatum": "geboortedatum",
+        "gewijzigd": "gewijzigd",
+        "gewijzigd_door": "gewijzigd door",
+        "huisnummer": "huisnummer",
+        "interne_opmerking": "interne opmerking",
+        "nummer": "nummer",
+        "plaats": "plaats",
+        "postcode": "postcode",
+        "start_lidmaatschap": "start lidmaatschap",
+        "straat": "straat",
+        "te_name_van_iban": "te name van iban",
+        "telefoon_1": "telefoon 1",
+        "telefoon_2": "telefoon 2",
+        "tussenvoegsel": "tussenvoegsel",
+        "voornaam": "voornaam"
+      }
+    },
+    "common": {
+
+    }
+  }
+}

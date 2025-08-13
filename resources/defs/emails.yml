@@ -1,0 +1,58 @@
+lists:
+  - key:    emails
+    label:  E-mails
+    detail: email
+    entity: MAIL
+    sort:   published_at descending
+    filter: published_at exists
+    roles:
+      - mail_admin
+    search:
+      - from_address
+      - to_address
+      - subject
+    fields:
+      - key: email_sent
+        label: Date-time sent
+        path: published_at
+        type  : datetime
+        format: 'd MMM yyyy HH:mm'
+      - key: email_from_address
+        label: From
+        path: from_address
+      - key: email_to_address
+        label: To
+        path: to_address
+      - key: email_subject
+        label: Subject
+        path: subject
+
+details:
+  - key:    email
+    label:  Sent e-mail
+    entity: MAIL
+    sections:
+      - key:   main
+        type:  group
+        label: Basic info
+        fields:
+          - key: email_sent
+            label: Date-time sent
+            path: published_at
+            type  : datetime
+            format: 'd MMM yyyy HH:mm'
+          - key: email_from_address
+            label: From
+            path: from_address
+          - key: email_to_address
+            label: To
+            path: to_address
+          - key: email_subject
+            label: Subject
+            path: subject
+          - key: email_body
+            label: Body
+            path: body
+          - key: email_attachments
+            label: Attachments
+            path: ATTACHMENTS

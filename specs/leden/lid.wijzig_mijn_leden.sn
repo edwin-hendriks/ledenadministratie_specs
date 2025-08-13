@@ -1,0 +1,39 @@
+process 'Wijzig mijn leden' with key lid.wijzig_mijn_leden
+
+results in:
+    "gegevens lid zijn gewijzigd"
+
+"gegevens lid zijn gewijzigd" =
+    with GESELECTEERD_LID = "gekozen lid" applies:
+        GESELECTEERD_LID.voornaam         =         input from BEHEERDER default current GESELECTEERD_LID.voornaam   
+        and
+        GESELECTEERD_LID.tussenvoegsel    = optional input from BEHEERDER default current GESELECTEERD_LID.tussenvoegsel
+        and
+        GESELECTEERD_LID.achternaam       =         input from BEHEERDER default current GESELECTEERD_LID.achternaam 
+        and
+        GESELECTEERD_LID.straat           =         input from BEHEERDER default current GESELECTEERD_LID.straat     
+        and
+        GESELECTEERD_LID.huisnummer       =         input from BEHEERDER default current GESELECTEERD_LID.huisnummer 
+        and
+        GESELECTEERD_LID.postcode         =         input from BEHEERDER default current GESELECTEERD_LID.postcode   
+        and
+        GESELECTEERD_LID.plaats           =         input from BEHEERDER default current GESELECTEERD_LID.plaats     
+        and
+        GESELECTEERD_LID.telefoon_1       =         input from BEHEERDER default current GESELECTEERD_LID.telefoon_1 
+        and
+        GESELECTEERD_LID.telefoon_2       = optional input from BEHEERDER default current GESELECTEERD_LID.telefoon_2
+        and
+        GESELECTEERD_LID.geboortedatum    =          input from BEHEERDER default current GESELECTEERD_LID.geboortedatum
+        and
+        GESELECTEERD_LID.bondsnr          = optional input from BEHEERDER default current GESELECTEERD_LID.bondsnr
+        and
+        GESELECTEERD_LID.betalingsperiode =          input from BEHEERDER default current GESELECTEERD_LID.betalingsperiode
+        and
+        GESELECTEERD_LID.IBAN             =          input from BEHEERDER default current GESELECTEERD_LID.IBAN
+        and
+        GESELECTEERD_LID.te_name_van_iban =          input from BEHEERDER default current GESELECTEERD_LID.te_name_van_iban
+        and
+        GESELECTEERD_LID.BEHEERDER        =          input from BEHEERDER default current GESELECTEERD_LID.BEHEERDER
+
+"gekozen lid" =
+    input from BEHEERDER chosen from "leden van {BEHEERDER}" labeled 'lid'

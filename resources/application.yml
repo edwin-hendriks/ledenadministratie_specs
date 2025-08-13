@@ -1,0 +1,12 @@
+gears:
+  frontend:
+    title      : ledenadministratie
+    theme      : pluumke
+    enable-html: true
+    languages:
+    - nl
+    - en
+
+spring:
+  banner:
+    location: classpath:banner.txt

@@ -1,0 +1,46 @@
+reusable definitions
+
+"factuur document conform {template} is gemaakt voor {FACTUUR}" =
+    one FACTUUR_DOCUMENT in DOCUMENTS is created with:
+       type       = 'pdf'
+       title      = '{FACTUUR.nummer} {FACTUUR.omschrijving}'
+       filename   = '{FACTUUR_DOCUMENT.title}.pdf'
+       template   = '{"huidige waarde van {'templates folder'}"}/{template}'
+       parameters = "factuur informatie van {FACTUUR}"
+    and
+    FACTUUR.DOCUMENT = FACTUUR_DOCUMENT
+    and
+    if FACTUUR_DOCUMENT.published_at exists then FACTUUR.bestand = to_file(FACTUUR.DOCUMENT)
+
+"factuur informatie van {FACTUUR}" =
+    { lid_nummer          : FACTUUR.LID.nummer
+    , bedrijfsnaam        : FACTUUR.LID.bedrijfsnaam otherwise ''
+    , tav                 : if "{FACTUUR.LID.bedrijfsnaam} is leeg" then '' else 't.a.v. '
+    , volledige_naam      : FACTUUR.LID.samenvatting
+    , email               : FACTUUR.LID.BEHEERDER.email_address
+    , straat              : FACTUUR.LID.straat
+    , huisnummer          : FACTUUR.LID.huisnummer
+    , postcode            : FACTUUR.LID.postcode
+    , plaats              : FACTUUR.LID.plaats
+    , factuur_nummer      : FACTUUR.nummer
+    , factuur_datum       : to_text(FACTUUR.datum, 'eeee d MMMM uuuu','nl')
+    , verval_datum        : to_text(FACTUUR.verval_datum, 'eeee d MMMM uuuu','nl')
+    , start_periode       : FACTUUR.start_factuur_periode
+    , eind_periode        : FACTUUR.eind_factuur_periode
+    , periode             : if FACTUUR.betalingsperiode == 'jaar' then to_text(FACTUUR.start_factuur_periode, 'uuuu', 'NL') else to_text(FACTUUR.start_factuur_periode, 'MMMM uuuu', 'NL')
+    , voornaam            : FACTUUR.LID.BEHEERDER.given_name
+    , REGELS              : "factuurregels info van {FACTUUR}"
+    , omschrijving        : FACTUUR.omschrijving
+    , factuur_bedrag      : "{FACTUUR.bedrag} euro"
+    , opmerkingen         : if FACTUUR.opmerkingen exists then 'Opmerkingen: {FACTUUR.opmerkingen}' else ''
+    , naam_penningsmeester: "huidige waarde van {'naam penningsmeester'}"
+    }       
+
+"factuurregels info van {FACTUUR}" =
+    for each R in FACTUUR.REGELS:
+        { omschrijving: R.omschrijving
+        , eenheid     : R.eenheid
+        , per_eenheid : "{R.prijs_per_eenheid} euro"
+        , aantal      : R.aantal
+        , bedrag      : "{R.bedrag           } euro"
+        }

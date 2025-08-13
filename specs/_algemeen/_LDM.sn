@@ -1,0 +1,135 @@
+reusable definitions
+
+LID in LEDEN =
+    nummer                   : text autovalue '{sequence('lid_nummer')}'
+    aangemeld_per            : date optional
+    bedrijfsnaam             : text optional
+    aanhef                   : text optional
+    voornaam                 : text
+    tussenvoegsel            : text optional
+    achternaam               : text
+    straat                   : text
+    huisnummer               : text
+    postcode                 : text
+    plaats                   : text
+    telefoon_1               : text
+    telefoon_2               : text optional
+    geboortedatum            : date
+    bondsnr                  : text optional
+    betalingsperiode         : ['maand', 'jaar']
+    IBAN                     : text
+    te_name_van_iban         : text
+    akkoord                  : boolean
+    start_lidmaatschap       : date optional
+    einde_lidmaatschap       : date
+    is_gepauzeerd            : boolean autovalue false
+    inschrijving_gefactureerd: boolean autovalue false
+    interne_opmerking        : text(4000) optional multiline
+    afwijkende_contributie   : number(12,2) optional description 'Speciale contributie (per jaar). Alleen bij bijzondere leden, bijv. trainers of ere leden krijgen een speciale contributie. Bijv. 0 euro.'
+    BEHEERDER                : USER
+    ABONNEMENTEN             : multiple ABONNEMENT opposite of LEDEN
+    FACTUREN                 : multiple FACTUUR opposite of LID optional
+    AANMELDINGEN             : multiple AANMELDING optional opposite of LID
+    correct_ingevoerd        : boolean optional
+    samenvatting             : text displayed = normalized_spaces('{aanhef otherwise ''} {voornaam} {tussenvoegsel otherwise ''} {achternaam}')
+    actief                   : boolean = start_lidmaatschap <= current_date() and current_date() < einde_lidmaatschap
+
+"leden van {B}" =
+    LEDEN[current BEHEERDER == B and current start_lidmaatschap <= current_date() and current_date() < current einde_lidmaatschap ]
+
+"{LID} is senior op {d}" =
+    years_between(LID.geboortedatum, "begin van het jaar van {d}") >= 18
+
+"{LID} is senior of junior tekst op {d}" =
+    if "{LID} is senior op {d}" then '' else 'junior '
+
+ABONNEMENT in ABONNEMENTEN =
+    titel         : text displayed
+    LEDEN         : multiple LID optional opposite of ABONNEMENTEN
+    VERSIES       : multiple ABONNEMENT_VERSIE opposite of ABONNEMENT
+    HUIDIGE_VERSIE: ABONNEMENT_VERSIE = the only VERSIES[start <= current_datetime() and einde > current_datetime()]
+
+ABONNEMENT_VERSIE in ABONNEMENT_VERSIES =
+    ABONNEMENT       : ABONNEMENT opposite of VERSIES
+    start            : datetime
+    einde            : datetime
+    eenmalig_bedrag  : number(10,2)
+    jaarbedrag_tot_18: number(10,2)
+    jaarbedrag       : number(10,2)
+    correct          : boolean optional
+    samenvatting     : text displayed = '{ABONNEMENT.titel} (vanaf: {to_text(start,'dd-MMM-uuuu', 'NL')}). Eenmalig: € {eenmalig_bedrag}, tot 18: € {jaarbedrag_tot_18}/jr, volwassenen: € {jaarbedrag}/jr'
+
+"enige abonnement versie van {L} op {dt}" =
+    the only L.ABONNEMENTEN.VERSIES[start <= dt and einde > dt]
+    otherwise error 'lid {L} heeft niet precies één abonnement op {dt}'
+
+"abonnement versies geldig op {dt} of later" =
+    current ABONNEMENTEN.VERSIES[current einde > dt] sorted by current start
+
+FACTUUR in FACTUREN =
+    nummer               : text autovalue '{to_text(current_date(), 'uuuu','nl')}.{sequence('factuur_nummer')}'
+    datum                : date autovalue current_date()
+    verval_datum         : date autovalue datum + to_period('1 month')
+    betalingsperiode     : ['maand', 'jaar'] optional
+    start_factuur_periode: date optional
+    eind_factuur_periode : date optional
+    LID                  : LID opposite of FACTUREN
+    REGELS               : multiple FACTUURREGEL opposite of FACTUUR
+    omschrijving         : text(1500)
+    bedrag               : number(10,2)
+    DOCUMENT             : DOCUMENT
+    bestand              : file
+    betaald              : boolean autovalue false
+    opmerkingen          : text(2000) optional multiline
+    interne_opmerking    : text(2000) optional multiline
+    samenvatting         : text(2000) displayed = '{nummer} € {bedrag} m.b.t. {omschrijving}'
+  
+FACTUURREGEL in FACTUURREGELS =
+    omschrijving     : text
+    eenheid          : text
+    prijs_per_eenheid: number(10,2)
+    aantal           : number
+    bedrag           : number(10,2)
+    FACTUUR          : FACTUUR opposite of REGELS
+
+"info over factuur {F}" =
+    {   F.nummer
+    ,   F.verval_datum
+    ,   F.omschrijving
+    ,   F.bedrag
+    }
+
+EVENEMENT in EVENEMENTEN =
+    titel                  : text displayed
+    start                  : date
+    einde                  : date
+    bedrag                 : number(10,2)
+    per                    : ['bedrag per vaste deelnemer', 'bedrag per evenement']
+    kan_gefactureerd_worden: boolean autovalue false
+    AANMELDINGEN           : multiple AANMELDING optional opposite of EVENEMENT
+
+"voor {L} aanmeldbare evenementen" =
+    EVENEMENTEN[not (AANMELDINGEN.LID contains L) and not kan_gefactureerd_worden]
+
+AANMELDING in AANMELDINGEN =
+    gefactureerd: boolean autovalue false
+    LID         : LID opposite of AANMELDINGEN
+    EVENEMENT   : EVENEMENT opposite of AANMELDINGEN
+    type        : ['vaste deelnemer', 'reserve deelnemer']
+
+PARAMETER in PARAMETERS
+description 'Parameters used in the application, that can be set more or less flexibly (depending on is_safe_to_change).' =
+    name             : text(32)
+    description      : text
+    value            : text(4000) multiline
+    is_safe_to_change: boolean  description 'If true, the value may be adapted by the user in the application.'
+    start            : datetime // TODO should be valid_from valid_until?
+    end              : datetime
+    summary          : text displayed = '{name} ({start}) - {description}'
+
+"parameter waarde van {parameter_name} op {dt}" =
+    the only PARAMETERS[ name == parameter_name and start <= dt and end >= dt].value
+    otherwise error 'Parameter "{parameter_name}" bestaat niet'
+
+"huidige waarde van {parameter_name}" =
+    "parameter waarde van {parameter_name} op {current_datetime()}"

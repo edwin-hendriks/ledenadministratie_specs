@@ -1,0 +1,9 @@
+reusable definitions
+
+"abonnement {A} is correct ingevoerd icm {oude_ingang}" =
+    "ingang van abonnement {A} moet na de oude ingangsdatm {oude_ingang} liggen"
+
+"ingang van abonnement {A} moet na de oude ingangsdatm {oude_ingang} liggen" =
+    A.start >= oude_ingang 
+    or 
+    error 'De ingang van dit abonnement moet na de ingang van het gekozen abonnement liggen.'

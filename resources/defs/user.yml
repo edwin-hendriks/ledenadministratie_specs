@@ -1,0 +1,39 @@
+lists:
+  - key:    users
+    entity: USER
+    detail: user
+    label:  Gebruikers
+    roles:
+      - user_admin
+    search:
+      - given_name       
+      - family_name
+      - mobile_number     
+      - email_address   
+      - username   
+    fields: &gebruikersvelden
+      - key: given_name       
+        path: given_name
+        label: Voornaam        
+      - key: family_name      
+        path: family_name      
+        label: Achternaam      
+      - key: mobile_number     
+        path: mobile_number     
+        label: Telefoonnummer     
+      - key: email_address          
+        path: email_address          
+        label: Email-adres          
+      - key: username      
+        path: username      
+        label: Gebruikernaam   
+
+details:
+  - key:    user
+    label:  gebruiker details
+    entity: USER
+    sections:
+      - key:   gebruiker_details
+        type:  group
+        label: Gebruiker details
+        fields: *gebruikersvelden

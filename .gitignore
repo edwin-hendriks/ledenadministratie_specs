@@ -1,0 +1,5 @@
+target
+.vscode/settings.json
+~*
+resources/public/2024-08-19_issues_to_import_into_gitlab first 3.csv
+resources/public/2024-08-19_issues_to_import_into_gitlab.csv

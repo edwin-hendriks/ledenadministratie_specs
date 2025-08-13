@@ -1,0 +1,38 @@
+process 'Abonnement wijzigen' with key abonnement.wijzigen
+
+// TODO: once #331 is fixed this .sn file should be changed to use `old`. Until then this .sn files serves as an example workaround.  
+
+results in:
+    for GEKOZEN_ABONNEMENT_VERSIE = "gekozen abonnement"
+      , old_s              = current GEKOZEN_ABONNEMENT_VERSIE.start
+      , old_eb             = current GEKOZEN_ABONNEMENT_VERSIE.eenmalig_bedrag
+      , old_btot18         = current GEKOZEN_ABONNEMENT_VERSIE.jaarbedrag_tot_18
+      , old_b18plus        = current GEKOZEN_ABONNEMENT_VERSIE.jaarbedrag
+        applies:
+        "{GEKOZEN_ABONNEMENT_VERSIE} is gewijzigd met {old_s} {old_eb} {old_btot18} {old_b18plus}"
+        and
+        "oude versie van {GEKOZEN_ABONNEMENT_VERSIE} is bewaard met {old_s} {old_eb} {old_btot18} {old_b18plus} indien nodig"
+
+"{GEKOZEN_ABONNEMENT_VERSIE} is gewijzigd met {old_s} {old_eb} {old_btot18} {old_b18plus}" =
+    GEKOZEN_ABONNEMENT_VERSIE.start                  = input from PENNINGMEESTER based on GEKOZEN_ABONNEMENT_VERSIE default old_s
+    and
+    GEKOZEN_ABONNEMENT_VERSIE.eenmalig_bedrag        = input from PENNINGMEESTER based on GEKOZEN_ABONNEMENT_VERSIE default old_eb
+    and
+    GEKOZEN_ABONNEMENT_VERSIE.jaarbedrag_tot_18      = input from PENNINGMEESTER based on GEKOZEN_ABONNEMENT_VERSIE default old_btot18
+    and
+    GEKOZEN_ABONNEMENT_VERSIE.jaarbedrag             = input from PENNINGMEESTER based on GEKOZEN_ABONNEMENT_VERSIE default old_b18plus
+    and
+    GEKOZEN_ABONNEMENT_VERSIE.correct                = "abonnement {GEKOZEN_ABONNEMENT_VERSIE} is correct ingevoerd icm {old_s}"
+
+"oude versie van {GEKOZEN_ABONNEMENT_VERSIE} is bewaard met {old_s} {old_eb} {old_btot18} {old_b18plus} indien nodig" =
+    if      old_s <> GEKOZEN_ABONNEMENT_VERSIE.start
+    then    one VORIGE_ABONNEMENT_VERSIE in ABONNEMENT_VERSIES is created with:
+                ABONNEMENT        = GEKOZEN_ABONNEMENT_VERSIE.ABONNEMENT
+                start             = old_s
+                eenmalig_bedrag   = old_eb
+                jaarbedrag        = old_btot18
+                jaarbedrag_tot_18 = old_b18plus
+                einde             = GEKOZEN_ABONNEMENT_VERSIE.start
+
+"gekozen abonnement" =
+    input from PENNINGMEESTER chosen from "abonnement versies geldig op {current_datetime()} of later" labeled 'abonnement'

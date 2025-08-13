@@ -1,0 +1,16 @@
+with user test_beheerder
+start process with key evenement.aanmelden
+{
+    lid: {
+        value: 'lid06',
+        label: 'Ben TestInEnUitschrijvenNaMaand'
+    }
+}
+    
+submit the only task
+{
+    evenement: 'competitie02',
+    type: 'vaste deelnemer'
+}
+
+process complete

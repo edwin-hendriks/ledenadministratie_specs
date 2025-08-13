@@ -1,0 +1,39 @@
+{
+  "processes": {
+    "system.user.edit": {
+      "title": "Wijzig gebruiker",
+      "description": "kies een gebruiker en wijzig diens gegevens, incl. wachtwoord. {L}aat wachtwoord leeg om deze ongewijzigd te laten.",
+      "tasks": {
+        "1": {
+          "title": "Kies te wijzigen gebruiker",
+          "short_title": "Kies gebruiker",
+          "description": "Kies de gebruiker die je wilt wijzigen"
+        },
+        "2": {
+          "title": "Wijzig de gebruikersgegevens",
+          "short_title": "Wijzig gebruiker",
+          "description": "wijzig gebruikersgegevens, incl. wachtwoord. {L}aat wachtwoord leeg om deze ongewijzigd te laten."
+        }
+      },
+      "actors": {
+        "user admin": "gebruikersbeheerder"
+      },
+      "labels": {
+        "active": "actief",
+        "email_address": "email adres",
+        "family_name": "tussenvoegsel en {A}chternaam",
+        "given_name": "voornaam",
+        "new password": "nieuw wachtwoord",
+        "roles": "rollen",
+        "user to edit": "Te wijzigen gebruiker",
+        "username": "gebruikersnaam"
+      },
+      "values": {
+
+      },
+      "errors": {
+
+      }
+    }
+  }
+}

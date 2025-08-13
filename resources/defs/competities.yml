@@ -1,0 +1,66 @@
+lists:
+  - key:    evenementen
+    entity: EVENEMENT
+    detail: evenement
+    label:  evenementen
+    roles:
+      - beheerder
+      - evenement_coordinator
+    search:
+      - start       
+      - einde
+      - titel 
+    fields: &evenementvelden
+      - key  : titel
+        path : titel
+        label: titel
+      - key  : start
+        path : start
+        label: start
+      - key  : einde
+        path : einde
+        label: eind
+      - key  : bedrag
+        path : bedrag
+        label: bedrag
+
+details:
+  - key:    evenement
+    label:  evenement details
+    entity: EVENEMENT
+    roles:
+      - beheerder
+      - evenement_coordinator
+    sections:
+      - key:   evenement_details
+        type:  group
+        label: evenement details
+        fields: *evenementvelden
+      - key:   aanmeldingen
+        type:  list
+        label: Aanmeldingen
+        path:  AANMELDINGEN
+        fields:
+        - key: lid_voornaam
+          path: LID.voornaam
+          label: Voornaam
+        - key: lid_tussenvoegsel
+          path: LID.tussenvoegsel
+          label: Voorvoegsel
+        - key: lid_achternaam
+          path: LID.achternaam
+          label: Achternaam
+        - key: type
+          path: type
+          label: Vast-of-reserve
+    links:
+      - key:    Nieuw_evenement
+        ref:    process:evenement.creeren
+        label:  Nieuw evenement maken
+        icon:   Add
+      - key:    Wijzig_evenement
+        ref:    process:evenement.wijzigen
+        label:  evenement wijzigen 
+        icon:   Edit
+        submit:   
+          evenement: "this" 

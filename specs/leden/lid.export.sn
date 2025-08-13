@@ -1,0 +1,44 @@
+process 'Leden exporteren'
+with key lid.exporteren
+startable by SECRETARIS
+description 'Lijst van leden exporteren naar een ; gescheiden bestand dat geopend kan worden in Excel.'
+
+results in:
+    one CSV_BESTAND in DOCUMENTS is created with:
+        type       = 'text'
+        template   = '{"huidige waarde van {'templates folder'}"}/csv_export.ftl'
+        filename   = CSV_BESTAND.title + '.csv'
+        title      = input from SECRETARIS
+        parameters = {leden: "leden info"}
+
+"leden info" =
+    for each L in "actieve leden of alle leden":
+        { voornaam                 : L.voornaam
+        , tussenvoegsel            : L.tussenvoegsel otherwise ''
+        , achternaam               : L.achternaam
+        , straat                   : L.straat
+        , huisnummer               : L.huisnummer
+        , postcode                 : L.postcode
+        , plaats                   : L.plaats
+        , telefoon_1               : L.telefoon_1
+        , telefoon_2               : L.telefoon_2 otherwise ''
+        , geboortedatum            : L.geboortedatum
+        , bondsnr                  : L.bondsnr otherwise ''
+        , betalingsperiode         : L.betalingsperiode
+        , IBAN                     : L.IBAN
+        , te_name_van_iban         : L.te_name_van_iban
+        , akkoord                  : if L.akkoord then 'ja' else 'nee'
+        , start_lidmaatschap       : to_text(L.start_lidmaatschap, 'dd-MM-uuuu', 'NL')
+        , einde_lidmaatschap       : to_text(L.einde_lidmaatschap, 'dd-MM-uuuu', 'NL')
+        , is_gepauzeerd            : if L.is_gepauzeerd then 'ja' else 'nee'
+        , inschrijving_gefactureerd: if L.inschrijving_gefactureerd then 'ja' else 'nee'
+        , email                    : L.BEHEERDER.email_address
+        }
+
+"actieve leden of alle leden" =
+    if   "gebruikerskeus" == 'actieve leden'
+    then LEDEN[actief]
+    else LEDEN
+
+"gebruikerskeus" =
+    input from SECRETARIS labeled 'te exporteren leden' chosen from ['actieve leden', 'alle leden'] default 'actieve leden'

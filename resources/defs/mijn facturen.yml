@@ -1,0 +1,78 @@
+lists:
+  - key:    mijn_facturen
+    entity: FACTUUR
+    sort:   datum descending
+    detail: mijn_factuur
+    label:  Mijn facturen
+    filter: LID.BEHEERDER == current_user()
+    roles:
+      - beheerder
+    search:
+      - nummer
+      - bedrag
+      - LID.voornaam
+      - LID.achternaam
+      - omschrijving
+    fields: &factuurvelden
+      - key  : nummer
+        path : nummer
+        label: nummer
+      - key: bedrag
+        path: bedrag
+        label: bedrag
+      - key: omschrijving
+        path: omschrijving
+        label: omschrijving
+      - key  : bestand
+        path : bestand
+        label: bestand
+      - key: voornaam
+        path: LID.voornaam
+        label: voornaam
+      - key: tussenvoegsel
+        path: LID.tussenvoegsel
+        label: tussenvoegsel
+      - key: achternaam
+        path: LID.achternaam
+        label: achternaam
+      - key  : datum
+        path : datum
+        label: datum
+      - key  : verval_datum
+        path : verval_datum
+        label: vervalt
+      - key  : betaald
+        path : betaald
+        label: betaald
+
+details:
+  - key:    mijn_factuur
+    label:  Factuur details
+    entity: FACTUUR
+    roles:
+      - beheerder
+    sections:
+      - key:   factuur_details
+        type:  group
+        label: Factuur details
+        fields: *factuurvelden
+      - key:   factuurregels
+        type:  list
+        label: factuurregels
+        path:  REGELS
+        fields:
+          - key   : omschrijving
+            path  : omschrijving
+            label : omschrijving
+          - key   : eenheid
+            path  : eenheid
+            label : eenheid
+          - key   : prijs_per_eenheid
+            path  : prijs_per_eenheid
+            label : prijs per eenheid
+          - key   : aantal
+            path  : aantal
+            label : aantal eenheden
+          - key   : bedrag
+            path  : bedrag
+            label : bedrag

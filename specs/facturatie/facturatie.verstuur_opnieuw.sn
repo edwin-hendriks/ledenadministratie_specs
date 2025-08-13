@@ -1,0 +1,13 @@
+process 'Verstuur factuur opnieuw' 
+with key facturatie.verstuur_opnieuw
+description 'Verstuurd de factuur opnieuw naar de op dit moment bekende beheerder'
+
+results in:
+    "gekozen factuur is opnieuw verstuurd"
+
+"gekozen factuur is opnieuw verstuurd" =
+    with GEKOZEN_FACTUUR = "gekozen factuur" applies:
+        "factuurmail conform {'factuurmail template'} is gestuurd met {GEKOZEN_FACTUUR}"
+
+"gekozen factuur" =
+    input from PENNINGMEESTER chosen from FACTUREN[bestand exists] labeled 'factuur'

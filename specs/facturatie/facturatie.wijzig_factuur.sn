@@ -1,0 +1,15 @@
+process 'wijzig factuur' 
+with key facturatie.wijzig_factuur
+description 'Wijzig gegevens van een factuur die ook handmatig gewijzigd mogen worden. Bijv. of iemand betaald heeft en interne opmerkingen.'
+
+results in:
+    "gegevens van factuur zijn gewijzigd"
+
+"gegevens van factuur zijn gewijzigd" =
+    with GEKOZEN_FACTUUR = "gekozen factuur" applies:
+        GEKOZEN_FACTUUR.betaald           = input from PENNINGMEESTER default current GEKOZEN_FACTUUR.betaald based on "info over factuur {GEKOZEN_FACTUUR}"
+        and
+        GEKOZEN_FACTUUR.interne_opmerking = optional input from PENNINGMEESTER default current GEKOZEN_FACTUUR.interne_opmerking based on "info over factuur {GEKOZEN_FACTUUR}"
+
+"gekozen factuur" =
+    input from PENNINGMEESTER chosen from FACTUREN labeled 'factuur'

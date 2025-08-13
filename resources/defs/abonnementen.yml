@@ -1,0 +1,64 @@
+lists: 
+  - key:    abonnement_versies
+    label:  abonnement versies
+    detail: abonnement_versie
+    entity: ABONNEMENT_VERSIE
+    filter: einde > current_datetime()
+    roles:
+      - penningmeester
+      - secretaris
+    search: 
+      - ABONNEMENT.titel
+    fields: &abonnement_versie_velden
+      - key  : titel
+        label: titel
+        path : ABONNEMENT.titel
+      - key  : start            
+        label: start            
+        path:  start            
+      - key  : einde            
+        label: einde            
+        path:  einde            
+      - key  : eenmalig_bedrag  
+        label: eenmalig_bedrag  
+        path:  eenmalig_bedrag  
+      - key  : jaarbedrag_tot_18
+        label: jaarbedrag_tot_18
+        path:  jaarbedrag_tot_18
+      - key  : jaarbedrag       
+        label: jaarbedrag       
+        path:  jaarbedrag       
+details: 
+  - key:    abonnement_versie
+    label:  abonnement versie
+    entity: ABONNEMENT_VERSIE
+    sections:
+      - key:   main
+        type:  group
+        label: Parameter details
+        fields: *abonnement_versie_velden
+      - key:   leden
+        type:  list
+        label: leden
+        path:  ABONNEMENT.LEDEN
+        detail: lid
+        fields:
+          - key  : nummer
+            path : nummer
+            label: nummer
+          - key  : voornaam
+            path : voornaam
+            label: voornaam
+          - key  : tussenvoegsel
+            path : tussenvoegsel
+            label: tussenvoegsel
+          - key  : achternaam
+            path : achternaam
+            label: achternaam
+    links:
+      - key:    process.abonnement.wijzigen
+        ref:    process:abonnement.wijzigen
+        label:  abonnement wijzigen
+        icon:   SettingsTwoTone
+        submit:
+          abonnement: "this"

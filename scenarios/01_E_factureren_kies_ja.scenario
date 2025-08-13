@@ -1,0 +1,121 @@
+set datetime '2023-03-02T12:00:00Z'
+
+with user test_penningmeester
+start process with key facturatie.factureren
+
+submit the only task
+{
+    facturatiePeildatum: '2023-02-28'
+}
+
+submit the only task
+{
+    weetJeZekerDatJeDeFacturenWiltSturen: {
+        value: 'ja',
+    },
+}
+process complete
+
+// HAAL RESULTAAT OP
+let [line1, line2, line3, line4, line5, line6, line7, line8, line9, line10, line11, line12, line13, line14, line15, line16] = {{{
+    SELECT F.nummer, F.bedrag, F.lid.id, F.startFactuurPeriode, F.eindFactuurPeriode
+    FROM Factuur F
+    WHERE CAST(F.datum AS String) = '2023-03-02'
+}}}
+let [line1nummer, line1bedrag ,line1lid ,line1startFactuurPeriode ,line1eindFactuurPeriode] = line1
+let [line2nummer, line2bedrag ,line2lid ,line2startFactuurPeriode ,line2eindFactuurPeriode] = line2
+let [line3nummer, line3bedrag ,line3lid ,line3startFactuurPeriode ,line3eindFactuurPeriode] = line3
+let [line4nummer, line4bedrag ,line4lid ,line4startFactuurPeriode ,line4eindFactuurPeriode] = line4
+let [line5nummer, line5bedrag ,line5lid ,line5startFactuurPeriode ,line5eindFactuurPeriode] = line5
+let [line6nummer, line6bedrag ,line6lid ,line6startFactuurPeriode ,line6eindFactuurPeriode] = line6
+let [line7nummer, line7bedrag ,line7lid ,line7startFactuurPeriode ,line7eindFactuurPeriode] = line7
+let [line8nummer, line8bedrag ,line8lid ,line8startFactuurPeriode ,line8eindFactuurPeriode] = line8
+let [line9nummer, line9bedrag ,line9lid ,line9startFactuurPeriode ,line9eindFactuurPeriode] = line9
+let [line10nummer, line10bedrag,line10lid,line10startFactuurPeriode,line10eindFactuurPeriode] = line10
+let [line11nummer, line11bedrag,line11lid,line11startFactuurPeriode,line11eindFactuurPeriode] = line11
+let [line12nummer, line12bedrag,line12lid,line12startFactuurPeriode,line12eindFactuurPeriode] = line12
+let [line13nummer, line13bedrag,line13lid,line13startFactuurPeriode,line13eindFactuurPeriode] = line13
+let [line14nummer, line14bedrag,line14lid,line14startFactuurPeriode,line14eindFactuurPeriode] = line14
+let [line15nummer, line15bedrag,line15lid,line15startFactuurPeriode,line15eindFactuurPeriode] = line15
+let [line16nummer, line16bedrag,line16lid,line16startFactuurPeriode,line16eindFactuurPeriode] = line16
+let [ aantalFacturenVanLid03 ] = {{{ SELECT COUNT(F) FROM Factuur F WHERE F.lid.id = 'lid03' }}}
+
+// CONTROLEER RESULTAAT:
+
+// correcte factuurnummers:
+assert line1nummer  == '2023.1'
+assert line2nummer  == '2023.2'
+assert line3nummer  == '2023.3'
+assert line4nummer  == '2023.4'
+assert line5nummer  == '2023.5'
+assert line6nummer  == '2023.6'
+assert line7nummer  == '2023.7'
+assert line8nummer  == '2023.8'
+assert line9nummer  == '2023.9'
+assert line10nummer == '2023.10'
+assert line11nummer == '2023.11'
+assert line12nummer == '2023.12'
+assert line13nummer == '2023.13'
+assert line14nummer == '2023.14'
+
+// 2 inschrijvingen met het inschrijfbedrag
+assert line1bedrag == 17.50
+assert line2bedrag == 17.50
+
+// junior volle maand
+assert line3bedrag              == 14
+assert line3lid                 == 'lid01'
+assert line3startFactuurPeriode == '2023-02-01'
+assert line3eindFactuurPeriode  == '2023-02-28'
+// senior inschrijven tijdens maand
+assert line4bedrag              == 20
+assert line4lid                 == 'lid02'
+assert line4startFactuurPeriode == '2023-02-01'
+assert line4eindFactuurPeriode  == '2023-02-28'
+// uitschrijven voor maand (dus geen factuur)
+assert aantalFacturenVanLid03 == 0
+// uitschrijven tijdens maand
+assert line5bedrag              == 20
+assert line5lid                 == 'lid04'
+assert line5startFactuurPeriode == '2023-02-01'
+assert line5eindFactuurPeriode  == '2023-02-28'
+// in en uitschrijven tijdens maand
+assert line6bedrag              == 20
+assert line6lid                 == 'lid05'
+assert line6startFactuurPeriode == '2023-02-01'
+assert line6eindFactuurPeriode  == '2023-02-28'
+// lid die gepauzeerd is (0 factuur)
+assert line7bedrag              == 0
+assert line7lid                 == 'lid07'
+assert line7startFactuurPeriode == '2023-02-01'
+assert line7eindFactuurPeriode  == '2023-02-28'
+// Afwijkende contributie
+assert line8bedrag              == 1
+assert line8lid                 == 'lid17'
+assert line8startFactuurPeriode == '2023-02-01'
+assert line8eindFactuurPeriode  == '2023-02-28'
+// junior vol jaar
+assert line9bedrag              == 168
+assert line9lid                 == 'lid11'
+assert line9startFactuurPeriode == '2023-01-01'
+assert line9eindFactuurPeriode  == '2023-12-31'
+// inschrijven tijdens jaar 11 maanden
+assert line10bedrag              == 220
+assert line10lid                 == 'lid12'
+assert line10startFactuurPeriode == '2023-02-01'
+assert line10eindFactuurPeriode  == '2023-12-31'
+// uitschrijven tijdens jaar
+assert line11bedrag              == 60
+assert line11lid                 == 'lid14'
+assert line11startFactuurPeriode == '2023-01-01'
+assert line11eindFactuurPeriode  == '2023-03-31'
+// in en uitschrijven tijdens jaar
+assert line12bedrag              == 40
+assert line12lid                 == 'lid15'
+assert line12startFactuurPeriode == '2023-02-01'
+assert line12eindFactuurPeriode  == '2023-03-31'
+// 4 evenementfacturen
+assert line13bedrag              == 25 // per = 'bedrag per evenement' dus 50 euro gedeeld door het aantal deelnemers
+assert line14bedrag              == 25 // dito
+assert line15bedrag              == 50 // per = 'bedrag per vaste deelnemer' dus volle bedrag per deelnemer, dus 50 euro.
+assert line16bedrag              == 50 // dito

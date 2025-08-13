@@ -1,0 +1,13 @@
+gears:
+  testing:
+    enabled:            true
+  mail:
+    override-to-address: all@xlrit.local
+
+graphql:
+  servlet:
+    cors:
+      allowed-origins:    '*'
+      allowed-methods:    '*'
+      allowed-headers:    '*'
+      allow-credentials:  false

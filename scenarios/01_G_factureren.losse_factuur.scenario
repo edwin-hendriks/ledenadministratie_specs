@@ -1,0 +1,47 @@
+with user test_penningmeester
+start process with key facturatie.losse_factuur
+{
+    datum: '2023-04-23',
+    omschrijving: 'Test van een losse factuur',
+    lid: {
+        value: 'lid07',
+        label: 'Paul van der TestGepauzeerd'
+    },
+    opmerkingen: 'testopmerkingen die op deze factuur komen',
+    factuurRegels: [
+        {
+            omschrijving: 'omschrijving factuur regel 1',
+            eenheid: 'eenheid A',
+            prijsPerEenheid: '1.23',
+            aantal: '2'
+        },
+        {
+            omschrijving: 'omschrijving factuur regel 2',
+            eenheid: 'eenheid B',
+            prijsPerEenheid: '2.34',
+            aantal: '3'
+        }
+    ]
+}
+
+submit the only task
+{
+    versturen: {
+        value: 'Versturen',
+        label: 'Versturen'
+    },
+}
+
+process complete
+
+// CONTROLEER RESULTAAT:
+
+let [line1] = {{{
+    SELECT F.bedrag, F.lid.id
+    FROM Factuur F
+    WHERE F.omschrijving = 'Test van een losse factuur'
+}}}
+let [line1bedrag ,line1lid] = line1
+
+assert line1bedrag == 9.48
+assert line1lid == 'lid07'

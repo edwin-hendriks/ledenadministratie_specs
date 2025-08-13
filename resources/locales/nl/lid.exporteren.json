@@ -1,0 +1,29 @@
+{
+  "processes": {
+    "lid.exporteren": {
+      "title": "leden exporteren",
+      "description": "lijst van leden exporteren naar een ; gescheiden bestand dat geopend kan worden in {E}xcel.",
+      "tasks": {
+        "1": {
+          "title": "Exporteer leden",
+          "short_title": "Vul titel en welke leden",
+          "description": "Vul de titel van de export in zoals deze export onder menu Documenten te vinden zal zijn en vul in welke leden je wilt exporteren."
+        }
+      },
+      "actors": {
+        "secretaris": "secretaris"
+      },
+      "labels": {
+        "te exporteren leden": "te exporteren leden",
+        "title": "titel"
+      },
+      "values": {
+        "actieve leden": "actieve leden",
+        "alle leden": "alle leden"
+      },
+      "errors": {
+
+      }
+    }
+  }
+}

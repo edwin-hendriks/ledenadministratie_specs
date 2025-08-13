@@ -1,0 +1,89 @@
+reusable definitions
+
+"info mailtje aan {email_adressen} met bericht {berichttekst}" =
+    for each email_adres in split(email_adressen, ';') applies:
+        one INFO_MAIL in MAILS is created with: 
+            from_address = "huidige waarde van {'verzendadres'}"
+            to_address   = email_adres
+            content_type = 'text/html'
+            subject      = berichttekst
+            body         = "styled html with {'{berichttekst} <br><br>Met vriendelijke groet<br>Het systeem van ' + "huidige waarde van {'organisatie'}"}"
+
+
+"factuurmail conform {template} is gestuurd met {FACTUUR}" =
+    one FACTUUR_MAIL in MAILS is created with: 
+        from_address = "huidige waarde van {'verzendadres'}"
+        to_address   = FACTUUR.LID.BEHEERDER.email_address
+        content_type = 'text/html'
+        subject      = 'Uw factuur {FACTUUR.nummer} omtrent {FACTUUR.omschrijving}'
+        attachments  = [ FACTUUR.bestand ]
+        body         = "factuur mailinhoud over {FACTUUR} conform {template}"
+
+"factuur mailinhoud over {FACTUUR} conform {template}" =
+    "styled html with {substituted( substituted( substituted( substituted( substituted( substituted( substituted( substituted( substituted(substituted("huidige waarde van {template}", 
+                       '@FORMELE_NAAM_LID'       ,FACTUUR.LID.samenvatting)                                               ,
+                       '@VOORNAAM_BEHEERDER'     ,FACTUUR.LID.BEHEERDER.given_name)                                       ,
+                       '@VOORNAAM_LID'           ,FACTUUR.LID.voornaam)                                                   ,
+                       '@OMSCHRIJVING_FACTUUR'   ,FACTUUR.omschrijving)                                                   ,
+                       '@FACTUUR_REGELS_TABEL'   ,"{FACTUUR} regels in tabelvorm")                                        ,
+                       '@OPMERKINGEN_FACTUUR'    ,FACTUUR.opmerkingen otherwise '')                                       ,
+                       '@TOTAALBEDRAG'           ,to_text(FACTUUR.bedrag ,'€ #0.00','NL'))                                ,
+                       '@BANKREKENING_VERENIGING',"huidige waarde van {'rekeningnr'}")          ,
+                       '@NAAM_PENNINGEMEESTER'   ,"huidige waarde van {'naam penningsmeester'}"),
+                       '@NAAM_ORGANISATIE'       ,"huidige waarde van {'organisatie'}")
+       }"
+
+"{FACTUUR} regels in tabelvorm" =
+    "table with { 
+              "table header with { ['Omschrijving','Bedrag'] }"
+              + 
+              "table body with {concat("tabelregels voor {FACTUUR}")}" 
+              }"
+
+"tabelregels voor {FACTUUR}" =
+    for each R in FACTUUR.REGELS:
+        "table row with {[R.omschrijving, "{R.bedrag} euro"]}"
+
+
+"registratiemail met wachtwoord {w} is gestuurd naar beheerder {B}" =
+    one REGISTRATIE_MAIL in MAILS is created with:
+        from_address = "huidige waarde van {'verzendadres'}"
+        to_address = B.email_address
+        content_type = 'text/html'
+        subject = 'Welkom als nieuwe gebruiker in ons systeem'
+        body = '
+<p>Beste {B.full_name},</p>
+
+<p>Je hebt je net op onze site aangemeld als een nieuwe gebruiker. 
+Je moet eerst uitloggen als <b>iedereen</b> door rechtboven op het account icoontje te klikken en te kiezen voor <b>uitloggen</b>. 
+Daarna kun je inloggen met onderstaande gebruikersnaam en wachtwoord:</p>
+
+<ul>
+	<li>Je gebruikersnaam: <b>{B.email_address}</b></li>
+	<li>Je wachtwoord: <b>{w}</b></li>
+</ul>
+
+<p>Daarna kun je in ons systeem jezelf of iemand anders als lid aanmelden. 
+Je hebt als beheerder van deze leden inzicht in de facturen en je kunt de gegevens van door jou beheerde leden wijzigen. 
+Ook kun je een door jou beheerd lid aanmelden voor evenementen.</p>
+
+<p>Met vriendelijke groet,<br />
+Iedereen van {"huidige waarde van {'organisatie'}"}</p>'
+
+
+"uitschrijving van {GESELECTEERD_LID} is gemaild" =
+    one UITSCHRIJVINGS_MAIL in MAILS is created with: 
+        from_address = "huidige waarde van {'verzendadres'}"
+        to_address   = '{GESELECTEERD_LID.BEHEERDER.email_address}'
+        subject      = 'Lidmaatschap van {GESELECTEERD_LID.samenvatting} is per {"{GESELECTEERD_LID.einde_lidmaatschap} d-MMM-jjjj"} beëindigd.'
+        body         = "mailinhoud beeindiging lidmaatschap van {GESELECTEERD_LID}"
+
+
+"mailinhoud beeindiging lidmaatschap van {GESELECTEERD_LID}" =
+    "styled html with { substituted(substituted(substituted(substituted(substituted("huidige waarde van {'beeindiging mail template'}", 
+                       '@FORMELE_NAAM_LID'    , GESELECTEERD_LID.samenvatting),
+                       '@VOORNAAM_LID'        , GESELECTEERD_LID.voornaam), 
+                       '@LID_NUMMER'          , GESELECTEERD_LID.nummer),
+                       '@EINDE_LIDMAATSCHAP'  , "{GESELECTEERD_LID.einde_lidmaatschap} d-MMM-jjjj" ),
+                       '@NAAM_ORGANISATIE'    , "huidige waarde van {'organisatie'}" )
+                      }"

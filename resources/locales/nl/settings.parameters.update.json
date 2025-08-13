@@ -1,0 +1,34 @@
+{
+  "processes": {
+    "settings.parameters.update": {
+      "title": "Parameters/instellingen aanpassen",
+      "description": "De parameters c.q. instellingen van het systeem aanpassen.",
+      "tasks": {
+        "1": {
+          "title": "Kies parameter en wanneer deze in moet gaan",
+          "short_title": "Kies parameters en ingang",
+          "description": "Kies parameter en wanneer de wijziging hierop in moet gaan."
+        },
+        "2": {
+          "title": "Wijzig parameter",
+          "short_title": "Wijzig parameter",
+          "description": "Wijzig de waarde van deze parameter"
+        }
+      },
+      "actors": {
+        "application manager": "application manager"
+      },
+      "labels": {
+        "parameter": "parameter",
+        "value": "waarde",
+        "when should new value be applicable?": "Wanneer moet de wijziging ingaan?"
+      },
+      "values": {
+
+      },
+      "errors": {
+
+      }
+    }
+  }
+}

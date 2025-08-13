@@ -1,0 +1,83 @@
+{
+	"default": "pluumke",
+	"themes": [
+		{
+			"key": "pluumke",
+			"label": "Pluumke",
+			"logo": {
+				"filename": "logo-pluumke.png",
+				"href": "https://pluumke-lent.nl/"
+			},
+			"variables": {
+				"mainColor": "#f26422",
+				"accentColor": "#c22700"
+			},
+			"theme": {
+				"components": {
+					"banner": {
+						"backgroundColor": "$mainColor",
+						"color": "$accentColor",
+						"elevation": 5
+					},
+					"badge": {
+						"color": "$accentColor",
+						"backgroundColor": "$mainColor"
+					},
+					"step": {
+						"title": {
+							"color": "$accentColor"
+						}
+					}
+				},
+				"palette": {
+					"primary": {
+						"main": "$mainColor",
+						"dark": "$accentColor"
+					},
+					"secondary": {
+						"main": "$mainColor"
+					}
+				}
+			}
+		},
+		{
+			"key": "prattenburg",
+			"label": "Prattenburg",
+			"logo": {
+				"filename": "logo-svp.jpg",
+				"href": "https://www.vriendenvanprattenburg.nl/"
+			},
+			"variables": {
+				"mainColor": "#427c69",
+				"accentColor": "#26544a"
+			},
+			"theme": {
+				"components": {
+					"banner": {
+						"backgroundColor": "$mainColor",
+						"color": "$accentColor",
+						"elevation": 5
+					},
+					"badge": {
+						"color": "$accentColor",
+						"backgroundColor": "$mainColor"
+					},
+					"step": {
+						"title": {
+							"color": "$accentColor"
+						}
+					}
+				},
+				"palette": {
+					"primary": {
+						"main": "$mainColor",
+						"dark": "$accentColor"
+					},
+					"secondary": {
+						"main": "$mainColor"
+					}
+				}
+			}
+		}
+	]
+}

@@ -1,0 +1,30 @@
+{
+  "processes": {
+    "system.user.edit_my_user": {
+      "title": "wijzig je gebruikersdetails incl. wachtwoord",
+      "description": "wijzig je gebruikersdetails incl. wachtwoord. {L}aat je wachtwoord leeg om deze ongewijzigd te laten.",
+      "tasks": {
+        "1": {
+          "title": "Gebruikersdetails wijzigen",
+          "short_title": "Gebruikersdetails wijzigen",
+          "description": "wijzig je gebruikersdetails incl. wachtwoord. {L}aat je wachtwoord leeg om deze ongewijzigd te laten."
+        }
+      },
+      "actors": {
+        "any user": "iedere gebruiker"
+      },
+      "labels": {
+        "email_address": "email adres",
+        "family_name": "tussenvoegsel en {A}chternaam",
+        "given_name": "voornaam",
+        "new password": "nieuw wachtwoord"
+      },
+      "values": {
+
+      },
+      "errors": {
+
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+with user test_evenement_coord
+start process with key evenement.creeren
+{
+    titel: 'Evenement met direct deelnemers selecteren',
+    start: '2023-09-01',
+    einde: '2023-12-31',
+    bedrag: '51',
+    per: 'bedrag per vaste deelnemer',
+    hoeWilJeOmgaanMetDeDeelnemers: {
+        value: 'nu zelf deelnemers selecteren',
+    }
+}
+
+submit the only task
+{
+    nieuweAanmeldings: [
+        {
+            lid: {
+                value: 'lid12',
+                // label: 'Daan TestInschrijvenTijdensJaar'
+            },
+            type: {
+                value: 'vaste deelnemer',
+                // label: 'Vaste deelnemer'
+            }
+        },
+        {
+            lid: {
+                value: 'lid16',
+                // label: 'Herman TestInEnUitschrijvenNaJaar'
+            },
+            type: {
+                value: 'reserve deelnemer',
+                // label: 'Reserve deelnemer'
+            }
+        }
+    ],
+    kanGefactureerdWorden: 'false'
+}
+process complete

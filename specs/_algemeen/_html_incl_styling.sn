@@ -1,0 +1,45 @@
+reusable definitions
+
+"styled html with {content}" description 'content can be plain HTML and new lines will be replaced with <br> for easy of use' =
+    '<style>
+        .scoped1 \{ font-family: Sans-serif; max-width: 100%; }
+        .scoped1 p \{ padding-top: 0.5em; padding-bottom: 0.5em; }
+        .scoped1 table \{ border-collapse: collapse ; margin: 25px 0 ; font-size: 0.9em ; min-width: 400px ; box-shadow: 0 0 20px rgba(0, 0, 0, 0.15) ; }
+        .scoped1 thead tr \{ font-weight: bold ; background-color: #0067b4 ; color: #ffffff ; }
+        .scoped1 tfoot tr \{ font-weight: bold ; border-top: 2px solid gray ; }
+        .scoped1 th,
+        .scoped1 td \{ padding: 12px 15px ; }
+        .scoped1 tbody tr \{ border-bottom: 1px solid #dddddd ; }
+        .scoped1 tbody tr:nth-of-type(even) \{ background-color: #f3f3f3 ; }
+        .scoped1 tbody tr.active \{ font-weight: bold ; color: #009879 ; }
+        .scoped1 tbody tr:hover \{ background-color: #baebd5 ; box-shadow: 0 0 20px rgba(0, 0, 0, 0.15) ; transition: 0.5s ; }
+    </style>
+    <div class="scoped1">{substituted(content, '
+', '<br>
+')}</div>'
+
+
+// @@@  HTML TABLES
+
+"table with {table_content}" =
+    '<table> {table_content} </table>'
+
+"table header with {TITLES}" =
+    '<thead> <tr>  {concat("table cells with {TITLES}")} </tr> </thead> '
+
+"table footer with {DATA}" =
+    '<tfoot> <tr>  {concat("table cells with {DATA}")} </tr> </tfoot>'
+
+"table body with {table_body_content}" =
+    '<tbody> {table_body_content} </tbody>'
+
+/* use the following to create a row in a (HTML) table. DATA is a list of textual values. */
+"table row with {DATA}" =
+    '<tr>  {concat("table cells with {DATA}")} </tr> '
+
+"table row with {DATA} styled as {styling_class}" =
+    '<tr class="{styling_class}">  {concat("table cells with {DATA}")} </tr> '
+
+"table cells with {DATA}" =
+    for each D in DATA:
+        '<td> {D} </td>' // TODO '<td> {escaped('html',D)} </td>'

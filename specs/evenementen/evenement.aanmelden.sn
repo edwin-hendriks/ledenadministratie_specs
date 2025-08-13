@@ -1,0 +1,10 @@
+process 'Lid aanmelden voor evenement' with key evenement.aanmelden
+
+results in:
+    "lid aanmelden voor evenement"
+
+"lid aanmelden voor evenement" =
+    one AANMELDING in AANMELDINGEN is created with:
+        LID       = input from BEHEERDER chosen from "leden van {BEHEERDER}"
+        EVENEMENT = input from BEHEERDER chosen from "voor {AANMELDING.LID} aanmeldbare evenementen"
+        type      = input from BEHEERDER based on AANMELDING.LID

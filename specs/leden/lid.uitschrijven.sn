@@ -1,0 +1,28 @@
+process 'Uitschrijven lid' with key lid.uitschrijven
+
+results in:
+    for GESELECTEERD_LID = "gekozen lid" applies:
+        "{GESELECTEERD_LID} is uitgeschreven"
+        and
+        "uitschrijving van {GESELECTEERD_LID} is gemaild"
+        and
+        "info mailtje aan {"huidige waarde van {'emails financien'}"} met bericht {
+            'Ter info: {GESELECTEERD_LID.samenvatting} is uitgeschreven op {"{GESELECTEERD_LID.einde_lidmaatschap} d-MMM-jjjj"}' }"
+
+"{GESELECTEERD_LID} is uitgeschreven" =
+    GESELECTEERD_LID.einde_lidmaatschap = input from BEHEERDER default current_date() 
+                                          based on { einde_lidmaatschap: 'Geef de datum waarop het lidmaatschap beëindigd of zal beëindigen en druk op volgende.' 
+                                                   , let_op            : 'Dit mag niet langer dan een maand geleden zijn.'
+                                                   , facturatie        : 'Dit lidmaatschap zal niet meer gefactureerd worden.'
+                                                   , bevestiging       : 'We sturen je nog een mailtje ter bevestiging'
+                                                   , opnieuw_lid_worden: 'We zien je natuurlijk graag weer terug. Stuur in hiervoor een mailtje naar {"huidige waarde van {'verzendadres'}"}'
+                                                   , druk_op_gereed    : 'Druk op de Gereed knop hieronder om het lidmaatschap te beëindigen.'
+                                                   }
+    and
+    GESELECTEERD_LID.correct_ingevoerd = "einde van lidmaatschap van {GESELECTEERD_LID} is maximaal {'1 month'} geleden"
+
+"gekozen lid" =
+    input from BEHEERDER chosen from "leden van {BEHEERDER}" labeled 'lid'
+
+"einde van lidmaatschap van {GESELECTEERD_LID} is maximaal {p} geleden" =
+    if GESELECTEERD_LID.einde_lidmaatschap >= current_date() - to_period(p) then true else error 'Het einde van het lidmaatschap is te ver in het verleden.'

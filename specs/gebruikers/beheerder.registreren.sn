@@ -1,0 +1,30 @@
+process 'Registreren' with key beheerder.registreren
+
+results in:
+    with gegenereerd_wachtwoord = '{random_number(1000000000,9999999999)}' applies:
+        "beheerder is geregistreerd met {gegenereerd_wachtwoord}"
+        and
+        "beheerder bevestigd dit en krijgt bericht met {gegenereerd_wachtwoord}"
+
+"beheerder is geregistreerd met {gegenereerd_wachtwoord}" =
+    one BEHEERDER in USERS is created with:
+        given_name    = input from IEDEREEN labeled 'Voornaam'
+        family_name   = input from IEDEREEN labeled 'Tussenvoegsel en achternaam'
+        mobile_number = input from IEDEREEN labeled 'Telefoonnummer'
+        email_address = input from IEDEREEN labeled 'Email-adres'
+        password      = encode_password(gegenereerd_wachtwoord)
+        username      = BEHEERDER.email_address
+        ROLES         = ROLES[ name in ['beheerder', 'any_user'] ] otherwise error 'kon geen rol met de naam beheerder en of any_user vinden.'
+
+"beheerder bevestigd dit en krijgt bericht met {gegenereerd_wachtwoord}" =
+    BEHEERDER.active =  input from IEDEREEN of type boolean #submit labeled 'Wil je deze gebruiker registreren?'
+                        based on { BEHEERDER.given_name
+                                 , BEHEERDER.family_name  
+                                 , BEHEERDER.mobile_number
+                                 , BEHEERDER.email_address
+                                 , 'Melding': "styled html with { '<p> Als je <b>Ja</b> kiest en op <b>GEREED</b> drukt, wordt deze gebruiker registereerd en zul je een mail ontvangen met instructies.<p>' }"
+                                 }
+    and
+    if   BEHEERDER.active
+    then "registratiemail met wachtwoord {gegenereerd_wachtwoord} is gestuurd naar beheerder {BEHEERDER}"
+    else current BEHEERDER is deleted 

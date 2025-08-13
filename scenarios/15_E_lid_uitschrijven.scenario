@@ -1,0 +1,12 @@
+set datetime '2023-07-01T12:00:00Z'
+
+with user test_beheerder
+start process with key lid.uitschrijven
+{
+    lid: {
+        value: 'lid06',
+        label: 'Ben TestInEnUitschrijvenNaMaand'
+    },
+    eindeLidmaatschap: '2023-06-01'
+}
+process complete

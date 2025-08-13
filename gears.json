@@ -1,0 +1,42 @@
+{
+  "projectName"     : "ledenadministratie",
+  "projectVersion": "1.0.16-SNAPSHOT",
+  "generatorVersion": "1.19.1",
+  "runtimeVersion"  : "1.19.1",
+  "runnerVersion"   : "1.19.1",
+  "frontendVersion" : "0.81.8a",
+  "generatorOptions": {
+    "tableNamePrefix":       "LA",
+    "preferredOwner":        "first",
+    "incremental":           true,
+    "enableStartForms":      true,
+    "enableVisibility":      true,
+    "enableSentenceMethods": true,
+    "undoIgnoresPublish":    true,
+    "enableChoiceQueries":   true,
+    "enableEvalQueries":     true,
+    "enableMiscQueries":     true,
+    "strictExists":          false,
+    "showProfile":           true
+  },
+  "debug": {
+    "choiceQueries": true,
+    "evalQueries"  : true,
+    "miscQueries"  : true
+  },
+  "standardProcesses": [
+      "system.user.add",
+      "system.user.edit",
+      "system.user.edit_my_user",
+      "system.mail.send"
+  ],
+  "dirs": {
+    "data"     : "data",
+    "scenarios": "scenarios"
+  },
+  "reporter": "basic",
+  "plugins": [
+    "com.xlrit.gears.runtime:gears-runtime-plugin-xdocreport",
+    "com.xlrit.gears.runtime:gears-runtime-plugin-mail"
+  ]
+}

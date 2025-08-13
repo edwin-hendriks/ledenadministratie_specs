@@ -1,0 +1,30 @@
+with user test_beheerder
+start process with key lid.aanmelden
+{
+    abonnementen    : [ { label: 'Pluumke lidmaatschap' } ],
+    voornaam        : 'Jan',
+    tussenvoegsel   : null,
+    achternaam      : 'Jansen',
+    straat          : 'Steltsestraat',
+    huisnummer      : '11',
+    postcode        : '6663 BM',
+    plaats          : 'Lent',
+    telefoon1       : '06-28137112',
+    telefoon2       : null,
+    geboortedatum   : '1998-04-11',
+    bondsnr         : '654321',
+    betalingsperiode: { label: 'Jaar' },
+    iban            : 'NL49 RABO 0106936208',
+    teNameVanIban   : 'J.J. Jansen',
+    akkoord         : 'true',
+}
+
+with user test_secretaris
+claim the only task
+
+submit the only task
+{
+    startLidmaatschap: '2024-06-02',
+    bondsnr: '654321',
+}
+process complete

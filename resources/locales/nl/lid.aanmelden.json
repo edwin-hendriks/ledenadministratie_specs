@@ -1,0 +1,58 @@
+{
+  "processes": {
+    "lid.aanmelden": {
+      "title": "lid aanmelden",
+      "description": "",
+      "tasks": {
+        "1": {
+          "title": "Lid aanmelden",
+          "short_title": "Lid aanmelden",
+          "description": "Voer alle gegevens in om het lid aan te melden"
+        },
+        "2": {
+          "title": "Beoordeel aanmelding lid",
+          "short_title": "Aanmelding lid beoordelen",
+          "description": "Vul start lidmaatschap en bondsnummer in"
+        }
+      },
+      "actors": {
+        "beheerder": "beheerder",
+        "secretaris": "secretaris"
+      },
+      "labels": {
+        "aangemaakt": "aangemaakt",
+        "achternaam": "achternaam",
+        "akkoord": "akkoord",
+        "automatisch_incasso": "automatisch incasso",
+        "beindiging": "beindiging",
+        "belangrijk": "belangrijk",
+        "betalingsperiode": "betalingsperiode",
+        "bondsnr": "bondsnr",
+        "geboortedatum": "geboortedatum",
+        "huisnummer": "huisnummer",
+        "iban": "{IBAN}",
+        "jaarcontributie_18_jaar_en_ouder": "jaarcontributie 18 jaar en ouder",
+        "jaarcontributie_tot_18_jaar": "jaarcontributie tot 18 jaar",
+        "lengte_lidmaatschap": "lengte lidmaatschap",
+        "maandcontributie_18_jaar_en_ouder": "maandcontributie 18 jaar en ouder",
+        "maandcontributie_tot_18_jaar": "maandcontributie tot 18 jaar",
+        "plaats": "plaats",
+        "postcode": "postcode",
+        "start_lidmaatschap": "start lidmaatschap",
+        "straat": "straat",
+        "te_name_van_iban": "te name van {IBAN}",
+        "telefoon_1": "telefoon 1",
+        "telefoon_2": "telefoon 2",
+        "tussenvoegsel": "tussenvoegsel",
+        "voornaam": "voornaam"
+      },
+      "values": {
+        "jaar": "jaar",
+        "maand": "maand"
+      },
+      "errors": {
+
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+process 'Lid aanmelden' with key lid.aanmelden with subject L.samenvatting
+
+results in:
+    "lid is aangemeld"
+
+"lid is aangemeld" =
+    one L in LEDEN is created with:
+        ABONNEMENTEN       =          input from BEHEERDER default [ the first ABONNEMENTEN otherwise error 'Er zijn geen abonnementen' ]
+        voornaam           =          input from BEHEERDER
+        tussenvoegsel      = optional input from BEHEERDER
+        achternaam         =          input from BEHEERDER default BEHEERDER.family_name
+        straat             =          input from BEHEERDER
+        huisnummer         =          input from BEHEERDER
+        postcode           =          input from BEHEERDER
+        plaats             =          input from BEHEERDER
+        telefoon_1         =          input from BEHEERDER default BEHEERDER.mobile_number
+        telefoon_2         = optional input from BEHEERDER
+        geboortedatum      =          input from BEHEERDER
+        bondsnr            = optional input from BEHEERDER
+        betalingsperiode   =          input from BEHEERDER
+        IBAN               =          input from BEHEERDER
+        te_name_van_iban   =          input from BEHEERDER
+        akkoord            =          input from BEHEERDER  based on "akkoorderingstekst"
+        start_lidmaatschap = optional input from SECRETARIS based on "info over aangemeld lid"
+        bondsnr            = optional input from SECRETARIS based on "info over aangemeld lid" default current L.bondsnr
+        aangemeld_per      = current_date()
+        einde_lidmaatschap = "maximale datum"
+        BEHEERDER          = BEHEERDER
+        
+"akkoorderingstekst"= 
+        { belangrijk:                         "styled html with {
+'<p><b> Voordat je verder gaat het volgende: </b> </p>
+<p>In het scherm hieronder vul je alle gegevens in voor het aanmelden van het lid en moet je akkoord gaan met de start van het lidmaatschap van het lid.</p>
+<p>Dit betreft een doorlopend lidmaatschap tot je opzegd met in achtneming van een opzegtermijn van 1 maand.</p>
+<p>Beëindiging van het lidmaatschap uitsluitend via <a href="{"huidige waarde van {'site'}"}> onze leden administratie site </a> 
+met menu <b> Start > Uitschrijven lid </b> 
+of door een mail te sturen naar <a href="mailto:{"huidige waarde van {'verzendadres'}"}">{"huidige waarde van {'verzendadres'}"}</a>.</p>
+<p>Bij een maandelijkse betalingsperiode gaat u tevens akkoord met een automatisch incasso voor de maandcontributie na een maand lidmaatschap. 
+Bij een jaarcontributie wordt in het jaar een factuur gestuurd en betaald u voor het hele jaar. 
+De huidige abonnementsbedragen staan hieronder. Deze kunnen door bestuur met goedkeuring op de algemene ledenvergadering gewijzigd worden.</p>'}",
+          abonnementen: ABONNEMENTEN.HUIDIGE_VERSIE
+        }
+
+"info over aangemeld lid" =
+    {aangemeld_per: L.created_at, L.voornaam, L.tussenvoegsel, L.achternaam, L.geboortedatum}

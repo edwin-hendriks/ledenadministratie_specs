@@ -1,0 +1,96 @@
+lists:
+  - key:    facturen
+    entity: FACTUUR
+    sort:   datum descending
+    detail: factuur
+    label:  Facturen
+    roles:
+      - penningmeester
+      - secretaris
+    search:
+      - nummer
+      - bedrag
+      - LID.voornaam
+      - LID.achternaam
+      - omschrijving
+    fields: &factuurvelden
+      - key  : nummer
+        path : nummer
+        label: nummer
+      - key  : bedrag
+        path : bedrag
+        label: bedrag
+      - key  : omschrijving
+        path : omschrijving
+        label: omschrijving
+      - key  : bestand
+        path : bestand
+        label: bestand
+      - key  : voornaam
+        path : LID.voornaam
+        label: voornaam
+      - key  : tussenvoegsel
+        path : LID.tussenvoegsel
+        label: tussenvoegsel
+      - key  : achternaam
+        path : LID.achternaam
+        label: achternaam
+      - key  : datum
+        path : datum
+        label: datum
+      - key  : verval_datum
+        path : verval_datum
+        label: vervalt
+      - key  : betaald
+        path : betaald
+        label: betaald
+      - key  : interne_opmerking
+        path : interne_opmerking
+        label: interne opmerking
+
+details:
+  - key:    factuur
+    label:  Factuur details
+    entity: FACTUUR
+    roles:
+      - penningmeester
+      - secretaris
+    sections:
+      - key:   factuur_details
+        type:  group
+        label: factuurdetails
+        fields: *factuurvelden
+      - key:   factuurregels
+        type:  list
+        label: factuurregels
+        path:  REGELS
+        fields:
+          - key   : omschrijving
+            path  : omschrijving
+            label : omschrijving
+          - key   : eenheid
+            path  : eenheid
+            label : eenheid
+          - key   : prijs_per_eenheid
+            path  : prijs_per_eenheid
+            label : prijs per eenheid
+          - key   : aantal
+            path  : aantal
+            label : aantal eenheden
+          - key   : bedrag
+            path  : bedrag
+            label : bedrag
+    links:
+      - key  : wijziging_factuur
+        ref  : process:facturatie.wijzig_factuur
+        label: wijzigen factuur
+        icon : Edit
+        submit:
+          factuur: "this"
+      - key      : facturatie_verstuur_opnieuw
+        ref      : process:facturatie.verstuur_opnieuw
+        condition: bestand exists
+        label    : Verstuur factuur opnieuw
+        icon     : ForwardToInbox
+        submit   :
+          factuur: "this"

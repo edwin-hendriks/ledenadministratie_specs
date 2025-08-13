@@ -1,0 +1,14 @@
+with user test_penningmeester
+start process with key facturatie.wijzig_factuur
+{
+    factuur: {
+        value: 'factuur2',
+    }
+}
+
+submit the only task
+{
+    betaald: 'true',
+    interneOpmerking: 'enkel interne opmerking gewijzigd',
+}
+process complete

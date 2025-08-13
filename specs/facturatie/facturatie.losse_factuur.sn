@@ -1,0 +1,50 @@
+process 'Losse factuur' with key facturatie.losse_factuur
+
+description 'Hiermee kan een gebruiker een losse factuur maken en versturen'
+
+/********** GLOBAL RESULTS **********/
+
+results in:
+    "losse factuur"
+    and
+    if   "factuur moet worden verstuurd" 
+    then "factuur is definitief gemaakt en verstuurd"
+
+/********** DETAILS PER RESULT **********/
+
+"losse factuur" =
+    one FACTUUR in FACTUREN is created with:
+        nummer           = 'concept'
+        datum            = input from PENNINGMEESTER default current_date()
+        omschrijving     = input from PENNINGMEESTER
+        LID              = input from PENNINGMEESTER
+        opmerkingen      = input from PENNINGMEESTER
+        REGELS           = "factuurregels"
+        bedrag           = sum(FACTUUR.REGELS.bedrag)
+
+"factuurregels" =
+    multiple FACTUUR_REGEL in FACTUURREGELS are created with:
+        omschrijving = input from PENNINGMEESTER
+        eenheid           = input from PENNINGMEESTER
+        prijs_per_eenheid = input from PENNINGMEESTER
+        aantal   = input from PENNINGMEESTER
+        bedrag            = FACTUUR_REGEL.prijs_per_eenheid * FACTUUR_REGEL.aantal
+
+"factuur moet worden verstuurd" =
+    "gemaakte keuze" == 'Versturen'
+    
+"gemaakte keuze" =
+    input from PENNINGMEESTER of type text 
+    chosen from ['Versturen', 'Annuleren'] #submit
+    labeled 'Versturen?'
+    based on { FACTUUR.LID
+             , FACTUUR.LID.BEHEERDER.email_address
+             , mail_inhoud: displayed_as('html', "factuur mailinhoud over {FACTUUR} conform {'losse factuurmail template'}" )
+             }
+
+"factuur is definitief gemaakt en verstuurd" =
+    FACTUUR.nummer = '{to_text(current_date(), 'uuuu','nl')}.{sequence('factuur_nummer')}'
+    and
+    "factuur document conform {'losse_factuur.docx'} is gemaakt voor {FACTUUR}"
+    and
+    "factuurmail conform {'losse factuurmail template'} is gestuurd met {FACTUUR}"

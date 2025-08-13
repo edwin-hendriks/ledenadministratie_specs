@@ -1,0 +1,4 @@
+voornaam;tussenvoegsel;achternaam;straat;huisnummer;postcode;plaats;telefoon_1;telefoon_2;geboortedatum;bondsnr;betalingsperiode;IBAN;te_name_van_iban;akkoord;start_lidmaatschap;einde_lidmaatschap;is_gepauzeerd;inschrijving_gefactureerd;email
+[#list leden as l]
+${l.voornaam};${l.tussenvoegsel};${l.achternaam};${l.straat};${l.huisnummer};${l.postcode};${l.plaats};${l.telefoon1};${l.telefoon2};${l.geboortedatum};${l.bondsnr};${l.betalingsperiode};${l.iban};${l.teNameVanIban};${l.akkoord};${l.startLidmaatschap};${l.eindeLidmaatschap};${l.isGepauzeerd};${l.inschrijvingGefactureerd};${l.email}
+[/#list]

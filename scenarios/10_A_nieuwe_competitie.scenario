@@ -1,0 +1,14 @@
+with user test_evenement_coord
+start process with key evenement.creeren
+{
+    titel : 'NJC test case 1.1',
+    start : '2023-03-11',
+    einde : '2023-10-20',
+    bedrag: 10.50,
+    per   : 'bedrag per vaste deelnemer',
+    hoeWilJeOmgaanMetDeDeelnemers: {
+        value: 'deelnemers melden zich zelf aan',
+    }
+}
+
+process complete

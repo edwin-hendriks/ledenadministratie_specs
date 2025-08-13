@@ -1,0 +1,22 @@
+process 'Nieuw abonnement' with key abonnement.creeren
+
+/********** GLOBAL RESULTS **********/
+
+results in:
+    "nieuw abonnement"    
+
+/********** DETAILS PER RESULT **********/
+
+"nieuw abonnement" =
+    one NIEUW_ABONNEMENT in ABONNEMENTEN is created with:
+        titel   = input from PENNINGMEESTER
+        VERSIES = [ "1ste versie van abonnement" ]
+
+"1ste versie van abonnement" =
+    one ABONNEMENT_VERSIE in ABONNEMENT_VERSIES is created with:
+        ABONNEMENT        = NIEUW_ABONNEMENT
+        start             = "{"minimale datum"} op 0:00"
+        einde             = "{"maximale datum"} op 0:00"
+        eenmalig_bedrag   = input from PENNINGMEESTER
+        jaarbedrag_tot_18 = input from PENNINGMEESTER
+        jaarbedrag        = input from PENNINGMEESTER

@@ -1,0 +1,8 @@
+with user test_penningmeester
+start process with key facturatie.verstuur_opnieuw
+{
+    factuur: {
+        label: '28-2-2023 voor Luka'
+    }
+}
+process complete

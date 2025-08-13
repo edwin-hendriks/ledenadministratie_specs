@@ -1,0 +1,23 @@
+set datetime '2023-03-02T12:00:00Z'
+
+with user test_penningmeester
+start process with key facturatie.factureren
+
+submit the only task
+{
+    facturatiePeildatum: '2023-02-28'
+}
+
+submit the only task
+{
+    weetJeZekerDatJeDeFacturenWiltSturen: {
+        value: 'nee',
+    },
+}
+process complete
+
+// check of aantal facturen klopt
+assert {{{
+    select count(F) = 4
+        FROM Factuur F
+}}}

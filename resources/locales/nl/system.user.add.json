@@ -1,0 +1,33 @@
+{
+  "processes": {
+    "system.user.add": {
+      "title": "Nieuwe gebruiker",
+      "description": "",
+      "tasks": {
+        "1": {
+          "title": "voeg nieuwe gebruiker toe",
+          "short_title": "nieuwe gebruiker",
+          "description": "voeg de details toe voor deze nieuwe gebruiker."
+        }
+      },
+      "actors": {
+        "user admin": "gebruikersbeheer"
+      },
+      "labels": {
+        "active": "active",
+        "email_address": "email adres",
+        "family_name": "tussenvoegsel en {A}chternaam",
+        "given_name": "voornaam",
+        "password": "wachtwoord",
+        "roles": "rollen",
+        "username": "gebruikersnaam"
+      },
+      "values": {
+
+      },
+      "errors": {
+
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "processes": {
+    "facturatie.verwerken_betalingen": {
+      "title": "verwerken betalingen",
+      "description": "met dit proces kan bijgehouden worden of een factuur reeds betaald is of niet.",
+      "tasks": {
+        "1": {
+          "title": "Verwerk of een factuur betaald is",
+          "short_title": "Verwerk betalingen",
+          "description": "Geef aan of een factuur betaald is of niet incl. eventuele opmerking"
+        }
+      },
+      "actors": {
+        "penning meester": "penning meester"
+      },
+      "labels": {
+        "betaald": "betaald",
+        "interne_opmerking": "interne opmerking",
+        "onbetaalde_factuurs": "onbetaalde facturen"
+      },
+      "values": {
+
+      },
+      "errors": {
+
+      }
+    }
+  }
+}

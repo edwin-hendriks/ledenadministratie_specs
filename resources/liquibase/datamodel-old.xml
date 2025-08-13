@@ -1,0 +1,261 @@
+<datamodel version="0.9.10-SNAPSHOT">
+  <entity typeName="LID" collectionName="LEDEN" tableName="LA_LID">
+    <attribute name="voornaam" type="text" relation="none" optional="false">
+      <basicColumn name="voornaam_"/>
+    </attribute>
+    <attribute name="tussenvoegsel" type="optional text" relation="none" optional="true">
+      <basicColumn name="tussenvoegsel_"/>
+    </attribute>
+    <attribute name="achternaam" type="text" relation="none" optional="false">
+      <basicColumn name="achternaam_"/>
+    </attribute>
+    <attribute name="straat" type="text" relation="none" optional="false">
+      <basicColumn name="straat_"/>
+    </attribute>
+    <attribute name="huisnummer" type="text" relation="none" optional="false">
+      <basicColumn name="huisnummer_"/>
+    </attribute>
+    <attribute name="postcode" type="text" relation="none" optional="false">
+      <basicColumn name="postcode_"/>
+    </attribute>
+    <attribute name="plaats" type="text" relation="none" optional="false">
+      <basicColumn name="plaats_"/>
+    </attribute>
+    <attribute name="telefoon_1" type="text" relation="none" optional="false">
+      <basicColumn name="telefoon_1_"/>
+    </attribute>
+    <attribute name="telefoon_2" type="optional text" relation="none" optional="true">
+      <basicColumn name="telefoon_2_"/>
+    </attribute>
+    <attribute name="geboortedatum" type="date" relation="none" optional="false">
+      <basicColumn name="geboortedatum_"/>
+    </attribute>
+    <attribute name="bondsnr" type="optional text" relation="none" optional="true">
+      <basicColumn name="bondsnr_"/>
+    </attribute>
+    <attribute name="betalingsperiode" type="enum text" relation="none" optional="false">
+      <basicColumn name="betalingsperiode_"/>
+    </attribute>
+    <attribute name="IBAN" type="text" relation="none" optional="false">
+      <basicColumn name="iban_"/>
+    </attribute>
+    <attribute name="te_name_van_iban" type="text" relation="none" optional="false">
+      <basicColumn name="te_name_van_iban_"/>
+    </attribute>
+    <attribute name="akkoord" type="boolean" relation="none" optional="false">
+      <basicColumn name="akkoord_"/>
+    </attribute>
+    <attribute name="start_lidmaatschap" type="optional date" relation="none" optional="true">
+      <basicColumn name="start_lidmaatschap_"/>
+    </attribute>
+    <attribute name="einde_lidmaatschap" type="date" relation="none" optional="false">
+      <basicColumn name="einde_lidmaatschap_"/>
+    </attribute>
+    <attribute name="is_gepauzeerd" type="boolean" relation="none" optional="false">
+      <basicColumn name="is_gepauzeerd_"/>
+    </attribute>
+    <attribute name="inschrijving_gefactureerd" type="boolean" relation="none" optional="false">
+      <basicColumn name="inschrijving_gefactureerd_"/>
+    </attribute>
+    <attribute name="interne_opmerking" type="optional text(4000)" relation="none" optional="true">
+      <basicColumn name="interne_opmerking_"/>
+    </attribute>
+    <attribute name="afwijkende_contributie" type="optional decimal(12,2)" relation="none" optional="true">
+      <basicColumn name="afwijkende_contributie_"/>
+    </attribute>
+    <attribute name="BEHEERDER" type="USER" relation="many-to-one" optional="false">
+      <joinColumn name="beheerder_id_" refTable="SYS_USER"/>
+    </attribute>
+    <attribute name="FACTUREN" type="optional multiple FACTUUR" relation="one-to-many" optional="true">
+      <none/>
+    </attribute>
+    <attribute name="AANMELDINGEN" type="optional multiple AANMELDING" relation="one-to-many" optional="true">
+      <none/>
+    </attribute>
+    <attribute name="CREATOR" type="USER" relation="many-to-one" optional="false">
+      <joinColumn name="creator_id_" refTable="SYS_USER"/>
+    </attribute>
+    <attribute name="created_at" type="datetime" relation="none" optional="false">
+      <basicColumn name="created_at_"/>
+    </attribute>
+    <attribute name="MODIFIER" type="USER" relation="many-to-one" optional="false">
+      <joinColumn name="modifier_id_" refTable="SYS_USER"/>
+    </attribute>
+    <attribute name="modified_at" type="datetime" relation="none" optional="false">
+      <basicColumn name="modified_at_"/>
+    </attribute>
+    <attribute name="PUBLISHER" type="USER" relation="many-to-one" optional="false">
+      <joinColumn name="publisher_id_" refTable="SYS_USER"/>
+    </attribute>
+    <attribute name="published_at" type="datetime" relation="none" optional="false">
+      <basicColumn name="published_at_"/>
+    </attribute>
+  </entity>
+  <entity typeName="FACTUUR" collectionName="FACTUREN" tableName="LA_FACTUUR">
+    <attribute name="nummer" type="text" relation="none" optional="false">
+      <basicColumn name="nummer_"/>
+    </attribute>
+    <attribute name="datum" type="date" relation="none" optional="false">
+      <basicColumn name="datum_"/>
+    </attribute>
+    <attribute name="verval_datum" type="date" relation="none" optional="false">
+      <basicColumn name="verval_datum_"/>
+    </attribute>
+    <attribute name="periode" type="optional enum text" relation="none" optional="true">
+      <basicColumn name="periode_"/>
+    </attribute>
+    <attribute name="start_factuur_periode" type="optional date" relation="none" optional="true">
+      <basicColumn name="start_factuur_periode_"/>
+    </attribute>
+    <attribute name="eind_factuur_periode" type="optional date" relation="none" optional="true">
+      <basicColumn name="eind_factuur_periode_"/>
+    </attribute>
+    <attribute name="hoeveel_maanden_Lid_lid_was" type="optional integer" relation="none" optional="true">
+      <basicColumn name="hoeveel_maanden_lid_lid_was_"/>
+    </attribute>
+    <attribute name="LID" type="LID" relation="many-to-one" optional="false">
+      <joinColumn name="lid_id_" refTable="LA_LID"/>
+    </attribute>
+    <attribute name="bedrag" type="decimal(10,2)" relation="none" optional="false">
+      <basicColumn name="bedrag_"/>
+    </attribute>
+    <attribute name="omschrijving" type="text" relation="none" optional="false">
+      <basicColumn name="omschrijving_"/>
+    </attribute>
+    <attribute name="DOCUMENT" type="DOCUMENT" relation="many-to-one" optional="false">
+      <joinColumn name="document_id_" refTable="SYS_DOCUMENT"/>
+    </attribute>
+    <attribute name="bestand" type="file" relation="none" optional="false">
+      <basicColumn name="bestand_"/>
+    </attribute>
+    <attribute name="betaald" type="boolean" relation="none" optional="false">
+      <basicColumn name="betaald_"/>
+    </attribute>
+    <attribute name="interne_opmerking" type="optional text(2000)" relation="none" optional="true">
+      <basicColumn name="interne_opmerking_"/>
+    </attribute>
+    <attribute name="CREATOR" type="USER" relation="many-to-one" optional="false">
+      <joinColumn name="creator_id_" refTable="SYS_USER"/>
+    </attribute>
+    <attribute name="created_at" type="datetime" relation="none" optional="false">
+      <basicColumn name="created_at_"/>
+    </attribute>
+    <attribute name="MODIFIER" type="USER" relation="many-to-one" optional="false">
+      <joinColumn name="modifier_id_" refTable="SYS_USER"/>
+    </attribute>
+    <attribute name="modified_at" type="datetime" relation="none" optional="false">
+      <basicColumn name="modified_at_"/>
+    </attribute>
+    <attribute name="PUBLISHER" type="USER" relation="many-to-one" optional="false">
+      <joinColumn name="publisher_id_" refTable="SYS_USER"/>
+    </attribute>
+    <attribute name="published_at" type="datetime" relation="none" optional="false">
+      <basicColumn name="published_at_"/>
+    </attribute>
+  </entity>
+  <entity typeName="COMPETITIE" collectionName="COMPETITIES" tableName="LA_COMPETITIE">
+    <attribute name="titel" type="text" relation="none" optional="false">
+      <basicColumn name="titel_"/>
+    </attribute>
+    <attribute name="start_competitie" type="date" relation="none" optional="false">
+      <basicColumn name="start_competitie_"/>
+    </attribute>
+    <attribute name="eind_competitie" type="date" relation="none" optional="false">
+      <basicColumn name="eind_competitie_"/>
+    </attribute>
+    <attribute name="bedrag" type="decimal(10,2)" relation="none" optional="false">
+      <basicColumn name="bedrag_"/>
+    </attribute>
+    <attribute name="AANMELDINGEN" type="optional multiple AANMELDING" relation="one-to-many" optional="true">
+      <none/>
+    </attribute>
+    <attribute name="CREATOR" type="USER" relation="many-to-one" optional="false">
+      <joinColumn name="creator_id_" refTable="SYS_USER"/>
+    </attribute>
+    <attribute name="created_at" type="datetime" relation="none" optional="false">
+      <basicColumn name="created_at_"/>
+    </attribute>
+    <attribute name="MODIFIER" type="USER" relation="many-to-one" optional="false">
+      <joinColumn name="modifier_id_" refTable="SYS_USER"/>
+    </attribute>
+    <attribute name="modified_at" type="datetime" relation="none" optional="false">
+      <basicColumn name="modified_at_"/>
+    </attribute>
+    <attribute name="PUBLISHER" type="USER" relation="many-to-one" optional="false">
+      <joinColumn name="publisher_id_" refTable="SYS_USER"/>
+    </attribute>
+    <attribute name="published_at" type="datetime" relation="none" optional="false">
+      <basicColumn name="published_at_"/>
+    </attribute>
+  </entity>
+  <entity typeName="AANMELDING" collectionName="AANMELDINGEN" tableName="LA_AANMELDING">
+    <attribute name="gefactureerd" type="boolean" relation="none" optional="false">
+      <basicColumn name="gefactureerd_"/>
+    </attribute>
+    <attribute name="LID" type="LID" relation="many-to-one" optional="false">
+      <joinColumn name="lid_id_" refTable="LA_LID"/>
+    </attribute>
+    <attribute name="COMPETITIE" type="COMPETITIE" relation="many-to-one" optional="false">
+      <joinColumn name="competitie_id_" refTable="LA_COMPETITIE"/>
+    </attribute>
+    <attribute name="vast_of_reserve" type="enum text" relation="none" optional="false">
+      <basicColumn name="vast_of_reserve_"/>
+    </attribute>
+    <attribute name="CREATOR" type="USER" relation="many-to-one" optional="false">
+      <joinColumn name="creator_id_" refTable="SYS_USER"/>
+    </attribute>
+    <attribute name="created_at" type="datetime" relation="none" optional="false">
+      <basicColumn name="created_at_"/>
+    </attribute>
+    <attribute name="MODIFIER" type="USER" relation="many-to-one" optional="false">
+      <joinColumn name="modifier_id_" refTable="SYS_USER"/>
+    </attribute>
+    <attribute name="modified_at" type="datetime" relation="none" optional="false">
+      <basicColumn name="modified_at_"/>
+    </attribute>
+    <attribute name="PUBLISHER" type="USER" relation="many-to-one" optional="false">
+      <joinColumn name="publisher_id_" refTable="SYS_USER"/>
+    </attribute>
+    <attribute name="published_at" type="datetime" relation="none" optional="false">
+      <basicColumn name="published_at_"/>
+    </attribute>
+  </entity>
+  <entity typeName="PARAMETER" collectionName="PARAMETERS" tableName="LA_PARAMETER">
+    <attribute name="name" type="text(32)" relation="none" optional="false">
+      <basicColumn name="name_"/>
+    </attribute>
+    <attribute name="description" type="text" relation="none" optional="false">
+      <basicColumn name="description_"/>
+    </attribute>
+    <attribute name="value" type="text" relation="none" optional="false">
+      <basicColumn name="value_"/>
+    </attribute>
+    <attribute name="is_safe_to_change" type="boolean" relation="none" optional="false">
+      <basicColumn name="is_safe_to_change_"/>
+    </attribute>
+    <attribute name="start" type="datetime" relation="none" optional="false">
+      <basicColumn name="start_"/>
+    </attribute>
+    <attribute name="end" type="datetime" relation="none" optional="false">
+      <basicColumn name="end_"/>
+    </attribute>
+    <attribute name="CREATOR" type="USER" relation="many-to-one" optional="false">
+      <joinColumn name="creator_id_" refTable="SYS_USER"/>
+    </attribute>
+    <attribute name="created_at" type="datetime" relation="none" optional="false">
+      <basicColumn name="created_at_"/>
+    </attribute>
+    <attribute name="MODIFIER" type="USER" relation="many-to-one" optional="false">
+      <joinColumn name="modifier_id_" refTable="SYS_USER"/>
+    </attribute>
+    <attribute name="modified_at" type="datetime" relation="none" optional="false">
+      <basicColumn name="modified_at_"/>
+    </attribute>
+    <attribute name="PUBLISHER" type="USER" relation="many-to-one" optional="false">
+      <joinColumn name="publisher_id_" refTable="SYS_USER"/>
+    </attribute>
+    <attribute name="published_at" type="datetime" relation="none" optional="false">
+      <basicColumn name="published_at_"/>
+    </attribute>
+  </entity>
+</datamodel>

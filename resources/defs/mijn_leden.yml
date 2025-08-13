@@ -1,0 +1,195 @@
+lists:
+  - key:    mijn_leden_gegevens
+    entity: LID
+    detail: mijn_lid_gegevens
+    label:  Mijn leden
+    filter: BEHEERDER == current_user()
+    sort:   voornaam ascending
+    roles:
+      - beheerder
+    search:
+      - nummer
+      - voornaam        
+      - achternaam      
+      - tussenvoegsel     
+      - straat          
+      - huisnummer      
+      - postcode        
+      - plaats          
+      - telefoon_1      
+      - telefoon_2      
+      - BEHEERDER.email_address
+      - bedrijfsnaam
+      - bondsnr
+      - start_lidmaatschap
+      - einde_lidmaatschap        
+      - betalingsperiode
+    fields: &ledenvelden
+      - key  : nummer
+        path : nummer
+        label: nummer
+      - key  : aanhef
+        path : aanhef
+        label: aanhef
+      - key  : voornaam
+        path : voornaam
+        label: voornaam
+      - key  : tussenvoegsel
+        path : tussenvoegsel
+        label: tussenvoegsel
+      - key  : achternaam
+        path : achternaam
+        label: achternaam
+      - key  : straat
+        path : straat
+        label: straat
+      - key  : huisnummer
+        path : huisnummer
+        label: huisnummer
+      - key  : postcode
+        path : postcode
+        label: postcode
+      - key  : plaats
+        path : plaats
+        label: plaats
+      - key  : telefoon_1
+        path : telefoon_1
+        label: telefoon 1
+      - key  : telefoon_2
+        path : telefoon_2
+        label: telefoon 2
+      - key  : email_address
+        path : BEHEERDER.email_address
+        label: e-mailadres
+      - key  : bedrijfsnaam
+        path : bedrijfsnaam
+        label: bedrijfsnaam
+      - key  : bondsnr
+        path : bondsnr
+        label: bondsnr
+      - key  : geboortedatum
+        path : geboortedatum
+        label: geboortedatum
+      - key  : aangemeld_per
+        path : aangemeld_per
+        label: aangemeld per
+      - key  : start_lidmaatschap
+        path : start_lidmaatschap
+        label: start lidmaatschap
+      - key  : einde_lidmaatschap
+        path : einde_lidmaatschap
+        label: einde lidmaatschap
+      - key  : betalingsperiode
+        path : betalingsperiode
+        label: betalingsperiode
+      - key:   IBAN
+        path:  IBAN
+        label: IBAN
+      - key:   te_name_van_iban
+        path:  te_name_van_iban
+        label: te_name_van_iban
+      - key:   inschrijving_gefactureerd
+        path:  inschrijving_gefactureerd
+        label: inschrijving_gefactureerd
+
+details:
+  - key:    mijn_lid_gegevens
+    label:  Lid details
+    entity: LID
+    roles:
+      - beheerder
+    sections:
+      - key:   lid_details
+        type:  group
+        label: Lid details
+        fields: *ledenvelden
+      - key:    abonnementen_versies
+        type:   list
+        label:  abonnementen (incl. historie)
+        path:   ABONNEMENTEN.VERSIES
+        sort:   start descending
+        fields: 
+          - key  : titel
+            path : ABONNEMENT.titel
+            label: titel
+          - key:   start
+            path:  start
+            label: start
+          - key:   einde
+            path:  einde
+            label: einde
+          - key:   eenmalig_bedrag  
+            path:  eenmalig_bedrag  
+            label: eenmalig bedrag  
+          - key:   jaarbedrag_tot_18
+            path:  jaarbedrag_tot_18
+            label: jaarbedrag tot 18 jr
+          - key:   jaarbedrag       
+            path:  jaarbedrag       
+            label: jaarbedrag regulier
+      - key:   aangemelde_evenementen
+        type:  list
+        label: aangemelde evenementen
+        path:  AANMELDINGEN
+        fields:
+          - key:   evenement_titel
+            path: EVENEMENT.titel
+            label: evenement
+          - key:   evenement_start
+            path: EVENEMENT.start
+            label: start
+          - key:   evenement_einde
+            path: EVENEMENT.einde
+            label: einde
+          - key:   bedrag
+            path: EVENEMENT.bedrag
+            label: bedrag
+          - key:   gefactureerd
+            path:  gefactureerd
+            label: gefactureerd
+          - key:   type
+            path:  type
+            label: vast of reserve
+      - key:   facturen
+        type:  list
+        label: facturen
+        path:  FACTUREN
+        detail: factuur
+        fields:
+          - key  : nummer
+            path : nummer
+            label: nummer
+          - key  : bedrag
+            path : bedrag
+            label: bedrag
+          - key  : omschrijving
+            path : omschrijving
+            label: omschrijving
+          - key  : bestand
+            path : bestand
+            label: bestand
+    links:
+      - key:    Nieuw_lid
+        ref:    process:lid.aanmelden
+        label:  Aanmelding nieuw lid
+        icon:   PersonAddSharp
+      - key:    wijzig_mijn_leden
+        ref:    process:lid.wijzig_mijn_leden
+        label:  wijzigen gegevens
+        icon:   Edit
+        submit:   
+          lid: "this"
+      - key      : Uitgeschreven_lid
+        ref      : process:lid.uitschrijven
+        condition: actief
+        label    : uitschrijven lid
+        icon     : PersonRemove
+        submit:   
+          lid: "this"
+      - key      : aanmelden_evenement
+        ref      : process:evenement.aanmelden
+        condition: actief
+        label    : aanmelden evenement
+        icon     : SportsTennis
+        fill     : 
+          lid    : "this"

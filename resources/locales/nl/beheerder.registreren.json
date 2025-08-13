@@ -1,0 +1,41 @@
+{
+  "processes": {
+    "beheerder.registreren": {
+      "title": "registreren",
+      "description": "",
+      "tasks": {
+        "1": {
+          "title": "Gebruikersgegevens opvoeren",
+          "short_title": "Gebruikersgegevens opvoeren",
+          "description": "Voor je gebruikersgegeven op"
+        },
+        "2": {
+          "title": "Bevestiging nieuwe registratie",
+          "short_title": "Bevestiging",
+          "description": "Bevestig de registratie van deze nieuwe gebruiker"
+        }
+      },
+      "actors": {
+        "iedereen": "iedereen"
+      },
+      "labels": {
+        "email address": "email-adres",
+        "email-adres": "email-adres",
+        "family name": "tussenvoegsel en achternaam",
+        "given name": "voornaam",
+        "melding": "melding",
+        "mobile number": "(mobiel) telefoonnummer",
+        "telefoonnummer": "telefoonnummer",
+        "tussenvoegsel en achternaam": "tussenvoegsel en achternaam",
+        "voornaam": "voornaam",
+        "wilt u deze gebruiker registreren?": "wilt u deze gebruiker registreren?"
+      },
+      "values": {
+
+      },
+      "errors": {
+        "kon geen rol met de naam beheerder en of any_user vinden.": "kon geen rol met de naam beheerder en of any_user vinden."
+      }
+    }
+  }
+}

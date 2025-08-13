@@ -1,0 +1,13 @@
+with user test_penningmeester
+start process with key facturatie.verwerken_betalingen
+submit the only task
+{
+    onbetaaldeFactuurs: [
+        {
+            betaald: 'true',
+            interneOpmerking: '',
+            __original_index: 0
+        }
+    ]
+}
+process complete

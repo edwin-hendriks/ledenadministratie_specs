@@ -1,0 +1,67 @@
+<changeSet id="1.0.3-SNAPSHOT" author="edwin">
+  <createTable tableName="LA_LID_ABONNEMENTEN">
+    <column name="leden_id_" type="${key.type}"/>
+    <column name="abonnementen_id_" type="${key.type}"/>
+  </createTable>
+  <createTable tableName="LA_ABONNEMENT">
+    <column name="id_" type="${key.type}">
+      <constraints nullable="false" primaryKey="true"/>
+    </column>
+    <column name="titel_" type="VARCHAR(255)"/>
+    <column name="start_" type="${timestamp.type}"/>
+    <column name="einde_" type="${timestamp.type}"/>
+    <column name="eenmalig_bedrag_" type="DECIMAL(10, 2)"/>
+    <column name="jaarbedrag_tot_18_" type="DECIMAL(10, 2)"/>
+    <column name="jaarbedrag_" type="DECIMAL(10, 2)"/>
+    <column name="correct_" type="BOOLEAN"/>
+    <column name="creator_id_" type="${key.type}"/>
+    <column name="created_at_" type="${timestamp.type}"/>
+    <column name="modifier_id_" type="${key.type}"/>
+    <column name="modified_at_" type="${timestamp.type}"/>
+    <column name="publisher_id_" type="${key.type}"/>
+    <column name="published_at_" type="${timestamp.type}"/>
+  </createTable>
+  <createTable tableName="LA_FACTUURREGEL">
+    <column name="id_" type="${key.type}">
+      <constraints nullable="false" primaryKey="true"/>
+    </column>
+    <column name="omschrijving_" type="VARCHAR(255)"/>
+    <column name="eenheid_" type="VARCHAR(255)"/>
+    <column name="prijs_per_eenheid_" type="DECIMAL(10, 2)"/>
+    <column name="aantal_" type="BIGINT"/>
+    <column name="bedrag_" type="DECIMAL(10, 2)"/>
+    <column name="factuur_id_" type="${key.type}"/>
+    <column name="creator_id_" type="${key.type}"/>
+    <column name="created_at_" type="${timestamp.type}"/>
+    <column name="modifier_id_" type="${key.type}"/>
+    <column name="modified_at_" type="${timestamp.type}"/>
+    <column name="publisher_id_" type="${key.type}"/>
+    <column name="published_at_" type="${timestamp.type}"/>
+  </createTable>
+  <renameTable oldTableName="LA_COMPETITIE" newTableName="LA_EVENEMENT"/>
+  <dropColumn tableName="LA_FACTUUR">
+    <column name="hoeveel_maanden_lid_lid_was_"/>
+  </dropColumn>
+  <addColumn tableName="LA_FACTUUR">
+    <column name="opmerkingen_" type="VARCHAR(2000)"/>
+  </addColumn>
+  <addColumn tableName="LA_EVENEMENT">
+    <column name="kan_gefactureerd_worden_" type="BOOLEAN"/>
+  </addColumn>
+  <renameColumn tableName="LA_EVENEMENT" oldColumnName="start_competitie_" newColumnName="start_"/>
+  <renameColumn tableName="LA_EVENEMENT" oldColumnName="eind_competitie_" newColumnName="einde_"/>
+  <renameColumn tableName="LA_AANMELDING" oldColumnName="competitie_id_" newColumnName="evenement_id_"/>
+  <renameColumn tableName="LA_AANMELDING" oldColumnName="vast_of_reserve_" newColumnName="type_"/>
+  <modifyDataType tableName="LA_FACTUUR" columnName="omschrijving_" newDataType="VARCHAR(1500)"/>
+  <addForeignKeyConstraint constraintName="FK_LA_LID_ABONNEMENTEN_LEDEN" baseTableName="LA_LID_ABONNEMENTEN" baseColumnNames="leden_id_" referencedTableName="LA_LID" referencedColumnNames="id_"/>
+  <addForeignKeyConstraint constraintName="FK_LA_LID_ABONNEMENTEN_ABONNEMENTEN" baseTableName="LA_LID_ABONNEMENTEN" baseColumnNames="abonnementen_id_" referencedTableName="LA_ABONNEMENT" referencedColumnNames="id_"/>
+  <addForeignKeyConstraint constraintName="FK_LA_ABONNEMENT_CREATOR" baseTableName="LA_ABONNEMENT" baseColumnNames="creator_id_" referencedTableName="SYS_USER" referencedColumnNames="id_"/>
+  <addForeignKeyConstraint constraintName="FK_LA_ABONNEMENT_MODIFIER" baseTableName="LA_ABONNEMENT" baseColumnNames="modifier_id_" referencedTableName="SYS_USER" referencedColumnNames="id_"/>
+  <addForeignKeyConstraint constraintName="FK_LA_ABONNEMENT_PUBLISHER" baseTableName="LA_ABONNEMENT" baseColumnNames="publisher_id_" referencedTableName="SYS_USER" referencedColumnNames="id_"/>
+  <addForeignKeyConstraint constraintName="FK_LA_FACTUURREGEL_FACTUUR" baseTableName="LA_FACTUURREGEL" baseColumnNames="factuur_id_" referencedTableName="LA_FACTUUR" referencedColumnNames="id_"/>
+  <addForeignKeyConstraint constraintName="FK_LA_FACTUURREGEL_CREATOR" baseTableName="LA_FACTUURREGEL" baseColumnNames="creator_id_" referencedTableName="SYS_USER" referencedColumnNames="id_"/>
+  <addForeignKeyConstraint constraintName="FK_LA_FACTUURREGEL_MODIFIER" baseTableName="LA_FACTUURREGEL" baseColumnNames="modifier_id_" referencedTableName="SYS_USER" referencedColumnNames="id_"/>
+  <addForeignKeyConstraint constraintName="FK_LA_FACTUURREGEL_PUBLISHER" baseTableName="LA_FACTUURREGEL" baseColumnNames="publisher_id_" referencedTableName="SYS_USER" referencedColumnNames="id_"/>
+  <dropForeignKeyConstraint constraintName="FK_LA_AANMELDING_COMPETITIE" baseTableName="LA_AANMELDING"/>
+  <addForeignKeyConstraint constraintName="FK_LA_AANMELDING_EVENEMENT" baseTableName="LA_AANMELDING" baseColumnNames="evenement_id_" referencedTableName="LA_EVENEMENT" referencedColumnNames="id_"/>
+</changeSet>

@@ -1,0 +1,29 @@
+process 'Update parameters'
+    with key settings.parameters.update
+
+description 'Update system parameters.'
+
+/********** GLOBAL RESULTS **********/
+
+results in:
+    for OLD_VERSION_OF_THIS_PARAMETER = "chosen parameter" applies:
+        OLD_VERSION_OF_THIS_PARAMETER.end = input from APPLICATION_MANAGER 
+                                            default current_datetime() 
+                                            labeled 'When should new value be applicable?'
+        and
+        one NEW_VERSION_OF_THIS_PARAMETER in PARAMETERS is created with:
+            name              = OLD_VERSION_OF_THIS_PARAMETER.name             
+            description       = OLD_VERSION_OF_THIS_PARAMETER.description      
+            is_safe_to_change = OLD_VERSION_OF_THIS_PARAMETER.is_safe_to_change
+            start             = OLD_VERSION_OF_THIS_PARAMETER.end            
+            end               = "{"maximale datum"} op 0:00"
+            value             = input from APPLICATION_MANAGER
+                                default current OLD_VERSION_OF_THIS_PARAMETER.value 
+                                based on OLD_VERSION_OF_THIS_PARAMETER.description            
+
+/********** INFORMATION NEEDED **********/
+
+"chosen parameter" =
+    input from APPLICATION_MANAGER 
+    chosen from current PARAMETERS[ current is_safe_to_change and current start <= current_datetime() and current end >= current_datetime() ] 
+    labeled 'Parameter' 

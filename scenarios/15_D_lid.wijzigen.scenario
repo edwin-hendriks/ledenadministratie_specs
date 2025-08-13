@@ -1,0 +1,30 @@
+with user test_secretaris
+start process with key lid.wijzigen
+{
+    lid: 'lid01'
+}
+submit the only task
+{
+    voornaam             : 'Test Luka',
+    tussenvoegsel        : null,
+    achternaam           : 'Hendriks (junior volle maand)',
+    straat               : 'Steltsestr',
+    huisnummer           : '12',
+    postcode             : '6663 BX',
+    plaats               : 'Lent',
+    telefoon1            : '06-34523459',
+    telefoon2            : null,
+    geboortedatum        : '2006-06-16',
+    startLidmaatschap    : '2022-06-26',
+    eindeLidmaatschap    : '2099-12-31',
+    isGepauzeerd         : 'false',
+    bondsnr              : '666666',
+    betalingsperiode     : { value: 'maand',label: 'Maand' },
+    iban                 : 'NL22ASNB0123456789',
+    teNameVanIban        : 'L.K. Hendriks',
+    beheerder            : {value: 'test_secretaris'},
+    interneOpmerking     : 'Zomaar een interne opmerking',
+    afwijkendeContributie: null,
+    abonnementen         : [ {value: 'abonnement1',label: 'Pluumke lidmaatschap (vanaf: 1970-01-01'} ]
+}
+process complete

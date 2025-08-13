@@ -1,0 +1,11 @@
+process 'verwerken betalingen'
+with key facturatie.verwerken_betalingen
+startable by PENNINGMEESTER
+description 'Met dit proces kan bijgehouden worden of een factuur reeds betaald is of niet.'
+
+results in:
+    for each ONBETAALDE_FACTUUR in FACTUREN[not (current betaald)] applies:
+        ONBETAALDE_FACTUUR.betaald           = input from PENNINGMEESTER default current ONBETAALDE_FACTUUR.betaald based on "info over factuur {ONBETAALDE_FACTUUR}"
+        and
+        ONBETAALDE_FACTUUR.interne_opmerking = optional input from PENNINGMEESTER default current ONBETAALDE_FACTUUR.interne_opmerking based on "info over factuur {ONBETAALDE_FACTUUR}"
+ 

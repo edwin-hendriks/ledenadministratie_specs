@@ -1,0 +1,13 @@
+with user iedereen
+start process with key beheerder.registreren
+{
+    voornaam: 'Bertus',
+    tussenvoegselEnAchternaam: 'van der Beheerder',
+    telefoonnummer: '06-12345678',
+    emailAdres: 'bertus@xlrit.local'
+}
+submit the only task
+{
+    wilJeDezeGebruikerRegistreren: 'true',
+}
+process complete

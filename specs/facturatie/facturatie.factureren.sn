@@ -1,0 +1,237 @@
+process 'Factureren' with key facturatie.factureren
+startable by PENNINGMEESTER
+
+results in:
+    for facturatie_peildatum = "gekozen facturatie peildatum" applies: 
+        if   "penningmeester kiest ja voor facturatie op {facturatie_peildatum}"
+        then "inschrijvingsfacturen zijn gemaakt voor alle leden die het nodig hebben op {facturatie_peildatum}"
+             and
+             "contributiefacturen zijn gemaakt voor maandbetalers voor {facturatie_peildatum}"
+             and
+             "contributiefacturen zijn gemaakt voor jaarbetalers voor {facturatie_peildatum}"
+             and
+             "evenement-factuur documenten zijn gemaakt voor alle leden die het nodig hebben"
+
+
+// ============= DETAILS VAN IEDER RESULTAAT
+
+"gekozen facturatie peildatum" =
+    input from PENNINGMEESTER of type date default "einde van de maand van {current_date() - to_period('1 month')}" labeled 'facturatie peildatum'
+
+"penningmeester kiest ja voor facturatie op {facturatie_peildatum}" =
+    'ja' == input from PENNINGMEESTER 
+            based on "overzicht te maken facturen op {facturatie_peildatum}" 
+            chosen from ['ja', 'nee'] #submit
+            labeled 'Weet je zeker dat je de facturen wilt sturen?'
+
+// ========================= INSCHRIJVINGSFACTUREN
+
+"inschrijvingsfacturen zijn gemaakt voor alle leden die het nodig hebben op {facturatie_peildatum}" =
+    for each NIEUW_LID in "leden die op {facturatie_peildatum} nog een inschrijvingsfactuur moeten krijgen" applies:
+        "inschrijvingsfactuur maken voor {NIEUW_LID}"
+        and
+        "factuur document conform {'Factuur.docx'} is gemaakt voor {INSCHRIJVINGS_FACTUUR}"
+        and
+        // TODO: die `0.00` in volgende regel vervangen met 0 als #334 is gefixed en pipeline daarna niet meer faalt.
+        if INSCHRIJVINGS_FACTUUR.bedrag <> 0.00 then "factuurmail conform {'factuurmail template'} is gestuurd met {INSCHRIJVINGS_FACTUUR}"
+
+
+"inschrijvingsfactuur maken voor {NIEUW_LID}" =
+    one INSCHRIJVINGS_FACTUUR in FACTUREN is created with:
+        LID          = NIEUW_LID
+        omschrijving = concat(INSCHRIJVINGS_FACTUUR.REGELS.omschrijving, ' - ')
+        bedrag       = sum(INSCHRIJVINGS_FACTUUR.REGELS.bedrag)
+    and
+    one INSCHRIJVINGS_FACTUURREGEL in FACTUURREGELS is created with:
+        omschrijving      = 'Inschrijving {NIEUW_LID.samenvatting}'
+        eenheid           = 'inschrijving'
+        prijs_per_eenheid = "enige abonnement versie van {NIEUW_LID} op {"{NIEUW_LID.start_lidmaatschap} op 0:00"}".eenmalig_bedrag
+        aantal   = 1
+        bedrag            = INSCHRIJVINGS_FACTUURREGEL.prijs_per_eenheid * INSCHRIJVINGS_FACTUURREGEL.aantal
+        FACTUUR           = INSCHRIJVINGS_FACTUUR
+    and
+    NIEUW_LID.inschrijving_gefactureerd = true
+
+// ========================= CONTRIBUTIE MAAND FACTUREN
+
+"contributiefacturen zijn gemaakt voor maandbetalers voor {facturatie_peildatum}" =
+    for each MF_LID in "leden die de maand van deze {facturatie_peildatum} lid waren en nog geen factuur hebben gehad" applies:
+        "maand factuur maken voor {MF_LID} voor {facturatie_peildatum}"
+        and
+        "factuur document conform {'Factuur.docx'} is gemaakt voor {MAAND_FACTUUR}"
+        // and
+        // er is gekozen om geen factuurmail te sturen voor maandfacturen
+
+"maand factuur maken voor {LID} voor {facturatie_peildatum}" =
+    one MAAND_FACTUUR in FACTUREN is created with:
+        LID                   = LID
+        betalingsperiode      = 'maand'
+        start_factuur_periode = "begin van de maand van {facturatie_peildatum}"
+        eind_factuur_periode  = "einde van de maand van {facturatie_peildatum}"
+        omschrijving          = concat(MAAND_FACTUUR.REGELS.omschrijving, ' - ')
+        bedrag                = sum(MAAND_FACTUUR.REGELS.bedrag)
+        betaald               = if MAAND_FACTUUR.bedrag == 0.0 then true else false
+    and
+    one MAANDCONTRIBUTIE_FACTUURREGEL in FACTUURREGELS is created with:
+        omschrijving      = if      LID.is_gepauzeerd
+                            then    'Geen contributie wegens pauze in {to_text(MAAND_FACTUUR.start_factuur_periode, 'MMMM uuuu','nl')} voor {LID.samenvatting}'
+                            else if LID.afwijkende_contributie exists 
+                            then    'Afwijkende contributie van {LID.afwijkende_contributie} euro in {to_text(MAAND_FACTUUR.start_factuur_periode, 'MMMM uuuu','nl')} voor {LID.samenvatting}'
+                            else    "omschrijving voor factuur {MAAND_FACTUUR} op {facturatie_peildatum}"
+        eenheid           = 'maand'
+        aantal   = 1
+        prijs_per_eenheid = if   LID.is_gepauzeerd
+                            then 0.0 
+                            else (LID.afwijkende_contributie otherwise "contributie per jaar voor {LID} op {"{MAAND_FACTUUR.start_factuur_periode} op 0:00"}") / 12
+        bedrag            = MAANDCONTRIBUTIE_FACTUURREGEL.prijs_per_eenheid * MAANDCONTRIBUTIE_FACTUURREGEL.aantal
+        FACTUUR           = MAAND_FACTUUR
+
+// ========================= CONTRIBUTIE JAAR FACTUREN
+
+"contributiefacturen zijn gemaakt voor jaarbetalers voor {facturatie_peildatum}" =
+    for each JF_LID in "leden die het jaar van deze {facturatie_peildatum} lid waren en nog geen factuur hebben gehad" applies:
+        "jaar factuur maken voor {JF_LID} voor {facturatie_peildatum}"
+        and 
+        "factuur document conform {'Factuur.docx'} is gemaakt voor {JAAR_FACTUUR}" 
+        and
+        if JAAR_FACTUUR.bedrag  <> 0.00 then "factuurmail conform {'factuurmail template'} is gestuurd met {JAAR_FACTUUR}"
+
+"jaar factuur maken voor {LID} voor {facturatie_peildatum}" =
+    one JAAR_FACTUUR in FACTUREN is created with:
+        LID                   = LID
+        betalingsperiode      = 'jaar'
+        start_factuur_periode = "start factuurperiode voor dit {LID} en deze {facturatie_peildatum}"
+        eind_factuur_periode  = "eind factuurperiode voor dit {LID} en deze {facturatie_peildatum}"
+        omschrijving          = concat(JAAR_FACTUUR.REGELS.omschrijving, ' - ')
+        bedrag                = sum(JAAR_FACTUUR.REGELS.bedrag)
+    and
+    one JAARCONTRIBUTIE_FACTUURREGEL in FACTUURREGELS is created with:
+        omschrijving      = "omschrijving voor factuur {JAAR_FACTUUR} op {facturatie_peildatum}"
+        eenheid           = 'maanden lid in dit jaar'
+        aantal            = ( months_between(JAAR_FACTUUR.start_factuur_periode, JAAR_FACTUUR.eind_factuur_periode) otherwise 0 ) + 1
+        prijs_per_eenheid = ( LID.afwijkende_contributie otherwise "contributie per jaar voor {LID} op {"{JAAR_FACTUUR.start_factuur_periode} op 0:00"}" ) / 12 otherwise error
+        bedrag            = JAARCONTRIBUTIE_FACTUURREGEL.prijs_per_eenheid * JAARCONTRIBUTIE_FACTUURREGEL.aantal
+        FACTUUR           = JAAR_FACTUUR
+
+"start factuurperiode voor dit {LID} en deze {facturatie_peildatum}" =
+    if   "parameter waarde van {'deel van jaarbetaling'} op {"{facturatie_peildatum} op 0:00"}" == 'ja'
+    then "eerste van de maand waarover gefactureerd moet worden voor het {LID} in het jaar van deze {facturatie_peildatum}"
+    else "begin van het jaar van {facturatie_peildatum}"
+
+"eind factuurperiode voor dit {LID} en deze {facturatie_peildatum}" =
+    if   "parameter waarde van {'deel van jaarbetaling'} op {"{facturatie_peildatum} op 0:00"}" == 'ja'
+    then "laatste van de maand waarover gefactureerd moet worden voor het {LID} in het jaar van deze {facturatie_peildatum}"
+    else "einde van het jaar van {facturatie_peildatum}"
+
+"omschrijving voor factuur {F} op {facturatie_peildatum}" description 'bijv. "Pluumke lidmaatschap van 1-1-2024 t/m 31-12-2024 voor Edwin Hendriks"' =
+    '{the only F.LID.ABONNEMENTEN.titel} van {to_text(F.start_factuur_periode, 'd-M-uuuu','nl')} t/m {to_text(F.eind_factuur_periode, 'd-M-uuuu','nl')} voor {F.LID.samenvatting}'
+
+// ========================= evenement FACTUREN
+
+"evenement-factuur documenten zijn gemaakt voor alle leden die het nodig hebben" =
+    for each AANMELDING in "factureerbare aanmeldingen voor factureerbare evenementen" applies:
+        "evenement-factuur maken voor {AANMELDING}"
+        and
+        "factuur document conform {'Factuur.docx'} is gemaakt voor {EVENEMENT_FACTUUR}"
+        and
+        if EVENEMENT_FACTUUR.bedrag  <> 0.00 then "factuurmail conform {'factuurmail template'} is gestuurd met {EVENEMENT_FACTUUR}"
+
+
+"evenement-factuur maken voor {AANMELDING}" =
+    one EVENEMENT_FACTUUR in FACTUREN is created with:
+        LID          = AANMELDING.LID
+        omschrijving = concat(EVENEMENT_FACTUUR.REGELS.omschrijving, ' - ')
+        bedrag       = sum(EVENEMENT_FACTUUR.REGELS.bedrag)
+    and
+    one EVENEMENT_FACTUURREGEL in FACTUURREGELS is created with:
+        omschrijving      = 'bijdrage {AANMELDING.EVENEMENT.titel} voor {AANMELDING.LID.samenvatting}'
+        eenheid           = 'evenement'
+        aantal            = 1
+        prijs_per_eenheid = "evenementprijs voor deze {AANMELDING}"
+        FACTUUR           = EVENEMENT_FACTUUR
+        bedrag            = EVENEMENT_FACTUURREGEL.prijs_per_eenheid * EVENEMENT_FACTUURREGEL.aantal
+    and
+    AANMELDING.gefactureerd = true
+
+"evenementprijs voor deze {AANMELDING}" =
+    if      AANMELDING.EVENEMENT.per == 'bedrag per evenement'
+    then    AANMELDING.EVENEMENT.bedrag / "het aantal vaste leden in het {AANMELDING.EVENEMENT}"
+    else if AANMELDING.EVENEMENT.per == 'bedrag per vaste deelnemer'
+    then    AANMELDING.EVENEMENT.bedrag
+    else    error 'Het attribuut "per" heeft een niet toegestane waarde van: {AANMELDING.EVENEMENT.per}. Neem contact op met de beheerder van het systeem.'
+
+
+// ================== BENODIGDE INFO ===================
+
+"leden die op {peildatum} nog een inschrijvingsfactuur moeten krijgen" =
+    LEDEN[ not current inschrijving_gefactureerd 
+           and 
+           ABONNEMENTEN.VERSIES[ (start <= "{peildatum} op 0:00" and einde > "{peildatum} op 0:00") ] exists 
+         ]
+
+"leden die de maand van deze {facturatie_peildatum} lid waren en nog geen factuur hebben gehad" =
+    LEDEN[ start_lidmaatschap <= "einde van de maand van {facturatie_peildatum}"
+           and
+           einde_lidmaatschap >= "begin van de maand van {facturatie_peildatum}"
+           and
+           current FACTUREN[current start_factuur_periode == "begin van de maand van {facturatie_peildatum}" 
+                            and 
+                            current betalingsperiode == 'maand'] does not exist
+           and 
+           betalingsperiode == 'maand' ]
+
+"leden die het jaar van deze {facturatie_peildatum} lid waren en nog geen factuur hebben gehad" =
+    LEDEN[ start_lidmaatschap <= "einde van het jaar van {facturatie_peildatum}"
+           and
+           einde_lidmaatschap >= "begin van het jaar van {facturatie_peildatum}"
+           and
+           current FACTUREN[current start_factuur_periode >= "begin van het jaar van {facturatie_peildatum}" 
+                            and
+                            current eind_factuur_periode <= "einde van het jaar van {facturatie_peildatum}" 
+                            and 
+                            current betalingsperiode == 'jaar'] does not exist
+           and 
+           betalingsperiode == 'jaar' ]
+
+"factureerbare aanmeldingen voor factureerbare evenementen" =
+    EVENEMENTEN[ kan_gefactureerd_worden and bedrag > 0 ].AANMELDINGEN[ not current gefactureerd and type == 'vaste deelnemer' ]
+
+"contributie per jaar voor {LID} op {dt}" =
+    for ABONNEMENT_V_LID = "enige abonnement versie van {LID} op {dt}":
+        if "{LID} is senior op {dt}" then ABONNEMENT_V_LID.jaarbedrag else ABONNEMENT_V_LID.jaarbedrag_tot_18
+    
+"het aantal vaste leden in het {evenement}" =
+    count(evenement.AANMELDINGEN[type == 'vaste deelnemer'])
+
+"eerste van de maand waarover gefactureerd moet worden voor het {LID} in het jaar van deze {facturatie_peildatum}" = 
+    if   "{LID} is ingeschreven voor het begin van het jaar van deze {facturatie_peildatum}" 
+    then "begin van het jaar van {facturatie_peildatum}" 
+    else "begin van eerste maand na {LID.start_lidmaatschap}"
+
+"laatste van de maand waarover gefactureerd moet worden voor het {LID} in het jaar van deze {facturatie_peildatum}" = 
+    if   "{LID} is uitgeschreven na het einde van het jaar van deze {facturatie_peildatum}" 
+    then "einde van het jaar van {facturatie_peildatum}" 
+    else "einde van de maand van {LID.einde_lidmaatschap}"
+
+
+"{LID} is ingeschreven voor het begin van de maand" =
+    "begin van vorig maand" > LID.start_lidmaatschap
+
+"{LID} is uitgeschreven na het einde van de maand" =
+    "eind van vorig maand" < LID.einde_lidmaatschap
+
+"{LID} is ingeschreven voor het begin van het jaar van deze {facturatie_peildatum}" =
+    "begin van het jaar van {facturatie_peildatum}" > LID.start_lidmaatschap
+
+"{LID} is uitgeschreven na het einde van het jaar van deze {facturatie_peildatum}" =
+    "einde van het jaar van {facturatie_peildatum}" < LID.einde_lidmaatschap
+
+
+"overzicht te maken facturen op {facturatie_peildatum}" =
+    { 'aantal inschrijvingsfacturen': count("leden die op {facturatie_peildatum} nog een inschrijvingsfactuur moeten krijgen")
+    , 'periode maandfacturen'       : to_text(facturatie_peildatum, 'MMMM uuuu', 'NL')
+    , 'aantal maandfacturen'        : count("leden die de maand van deze {facturatie_peildatum} lid waren en nog geen factuur hebben gehad")
+    , 'periode jaarfacturen'        : to_text(facturatie_peildatum, 'uuuu', 'NL')
+    , 'aantal jaarfacturen'         : count("leden die het jaar van deze {facturatie_peildatum} lid waren en nog geen factuur hebben gehad")
+    , 'aantal evenementfacturen'   : count("factureerbare aanmeldingen voor factureerbare evenementen")
+    }

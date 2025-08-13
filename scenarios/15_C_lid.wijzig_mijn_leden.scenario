@@ -1,0 +1,27 @@
+with user test_beheerder
+start process with key lid.wijzig_mijn_leden
+{
+    lid: {
+        value: 'lid02',
+        label: 'Noelle TestSeniorInschrijvenTijdensMaand'
+    }
+}
+submit the only task
+{
+    voornaam: 'Noelle',
+    achternaam: 'SeniorInschrTijdensMaand',
+    straat: 'Steltsestraat',
+    huisnummer: '11',
+    postcode: '6663 BM',
+    plaats: 'Len',
+    telefoon1: '06-34523459',
+    geboortedatum: '2004-10-22',
+    betalingsperiode: 'maand',
+    iban: 'NL11ASNB0123456789',
+    teNameVanIban: 'NK Hendriks',
+    beheerder: {
+        value: 'test_beheerder',
+        label: 'Be Heerder'
+    }
+}
+process complete

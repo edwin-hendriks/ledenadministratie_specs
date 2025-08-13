@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>handleiding.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="1-inhoudsopgave">1. Inhoudsopgave</h1>
+<ul>
+<li><a href="#1-inhoudsopgave">1. Inhoudsopgave</a></li>
+<li><a href="#2-algemene-uitleg">2. Algemene uitleg</a>
+<ul>
+<li><a href="#21-inloggen">2.1. Inloggen</a></li>
+<li><a href="#22-startscherm">2.2. Startscherm</a></li>
+</ul>
+</li>
+<li><a href="#3-lijst-en-detail-schermen">3. Lijst en detail schermen</a></li>
+<li><a href="#4-processen">4. Processen</a>
+<ul>
+<li><a href="#41-goed-om-te-weten-in-het-algemeen">4.1. Goed om te weten in het algemeen</a>
+<ul>
+<li><a href="#411-onderscheid-lid-en-diens-beheerder">4.1.1. Onderscheid lid en diens beheerder</a></li>
+<li><a href="#412-je-kunt-alleen-wat-je-ook-mag">4.1.2. Je kunt alleen wat je ook mag</a></li>
+<li><a href="#413-processen-voor-meerdere-soorten-personen">4.1.3. Processen voor meerdere soorten personen</a></li>
+</ul>
+</li>
+<li><a href="#42-goed-om-te-weten-voor-bepaalde-processen">4.2. Goed om te weten voor bepaalde processen</a>
+<ul>
+<li><a href="#421-registreren">4.2.1. Registreren</a></li>
+<li><a href="#422-evenementen-bijv-competities">4.2.2. Evenementen (bijv. Competities)</a></li>
+<li><a href="#423-abonnementen">4.2.3. Abonnementen</a></li>
+<li><a href="#424-facturen">4.2.4. Facturen</a></li>
+<li><a href="#425-leden-exporteren">4.2.5. Leden exporteren</a></li>
+<li><a href="#426-parameters">4.2.6. Parameters</a>
+<ul>
+<li><a href="#4261-parameter-factuurmail-template-en-losse-factuurmail-template">4.2.6.1. Parameter <code>factuurmail template</code> en <code>losse factuurmail template</code></a></li>
+<li><a href="#4262-parameter-beeindiging-mail-template">4.2.6.2. Parameter <code>beeindiging mail template</code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#5-fouten-met-oplossingen">5. Fouten met oplossingen</a></li>
+</ul>
+<h1 id="2-algemene-uitleg">2. Algemene uitleg</h1>
+<h2 id="21-inloggen">2.1. Inloggen</h2>
+<p>Ga naar https://la.pluumke-lent.nl en login met je email adres en je wachtwoord.</p>
+<p><img src="img/login.png" alt=""></p>
+<h2 id="22-startscherm">2.2. Startscherm</h2>
+<p>Dit is het startscherm:</p>
+<p><img src="img/start.png" alt=""></p>
+<p>Hier wat uitleg:</p>
+<table>
+<thead>
+<tr>
+<th>Schermonderdeel</th>
+<th>Uitleg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Menu <strong>Start</strong></td>
+<td>om <strong>processen</strong> met daaronder een reeks van stappen c.q. <strong>taken</strong> uit te voeren. Met processen kunnen we dingen  maken of wijzigen. Bijv. nieuwe leden aanmaken of bestaande leden wijzigen of factureren maken, etc.</td>
+</tr>
+<tr>
+<td>Menu <strong>Mijn taken</strong></td>
+<td>om eigen taken afronden.)</td>
+</tr>
+<tr>
+<td>Menu <strong>Beschikbare taken</strong></td>
+<td>om openstaande taken oppakken.</td>
+</tr>
+<tr>
+<td>Overige menus</td>
+<td>om informatie mee op te zoeken in <strong>lijst/detail schermen</strong>.</td>
+</tr>
+<tr>
+<td><img src="img/Gebruikers icoon.png" alt=""></td>
+<td>met het gebruikersicoontje rechtboven (in dit voorbeeld <strong>EH</strong>) kun je uitloggen of, indien mogelijk, je instellingen aanpassen.</td>
+</tr>
+<tr>
+<td><img src="img/Zoek icoontje.png" alt=""></td>
+<td>om snel te zoeken in het bijbehorende onderdeel van het scherm. In dit scherm zijn 2 zoekicoontje. Links om snel een menu te kunnen vinden en rechts om snel een functionaliteit te kunnen vinden. Als je hier bijv. het woord <strong>wachtwoord</strong> intoetst, krijg je enkel de functionaliteit om je wachtwoord mee te wijzigen.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Merk op</strong>: dat niet iedereen toegang heeft tot alle mogelijkheden van het systeeem. Zo heeft het bestuur uiteraard meer mogelijkheden dan de leden.</p>
+</blockquote>
+<h1 id="3-lijst-en-detail-schermen">3. Lijst en detail schermen</h1>
+<p>Onder de &quot;taken&quot; menus kun je, als je hier toegang toe hebt, informatie opzoeken in het systeem. Dit gaat met lijst en detail schermen en die werken altijd op dezelfde manier:</p>
+<p><img src="img/lijstscherm.png" alt=""></p>
+<table>
+<thead>
+<tr>
+<th>Actie in lijstscherm</th>
+<th>Uitleg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zoeken</td>
+<td>Op het merendeel van de velden kun je zoeken. In het voorbeeld op het woord <strong>februari</strong>. Let op: het begin van het woord moet kloppen. Dus <strong>ebruari</strong> werkt niet, maar <strong>febru</strong> wel.</td>
+</tr>
+<tr>
+<td>Klikken op een bestandslink</td>
+<td>download het bijbehorende bestand. In dit voorbeeld de factuur.</td>
+</tr>
+<tr>
+<td>Rechtsklikken op een regel</td>
+<td>Opent het context menu van die regel om bijv. gerelateerde processen te kunnen starten.</td>
+</tr>
+<tr>
+<td>Klikken op een regel</td>
+<td>opent het detailscherm van die regel zoals in het voorbeeld hieronder.</td>
+</tr>
+</tbody>
+</table>
+<p><img src="img/detailscherm.png" alt=""></p>
+<table>
+<thead>
+<tr>
+<th>Actie in detailscherm</th>
+<th>Uitleg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Klikken op bestand</td>
+<td>Opent de viewer van dat bestand (als dat op je computer wordt ondersteund)</td>
+</tr>
+<tr>
+<td>Klikken op download icoontje van bestand</td>
+<td>Download dat bestand</td>
+</tr>
+<tr>
+<td>Context menu</td>
+<td>rechts in het scherm heb je het contextmenu. Hiermee kan een proces gestart worden vanuit de context van dit detail (in dit voorbeeld een factuur).</td>
+</tr>
+<tr>
+<td>Klikken gerelateerde info</td>
+<td>om te springen naar dat gerelateerd stukje informatie. Bijv. vanuit het detailscherm staan ook diens facturen. Vanuit hier kun je doorklikken naar de details van een factuur.</td>
+</tr>
+</tbody>
+</table>
+<h1 id="4-processen">4. Processen</h1>
+<p>Via menu <strong>Start</strong> of via de context menus kun je processen met diens taken starten of oppakken waarmee je informatie in het systeem kunt maken of wijzigen. Bijv. je als nieuwe gebruiker registeren, nieuwe leden aanmaken, bestaande leden wijzigen of factureren maken, etc.</p>
+<p>Als je een proces start, wijzen de onderliggen taken zich over het algemeen vanzelf, maar sommige dingen zijn wel handig om te weten</p>
+<h2 id="41-goed-om-te-weten-in-het-algemeen">4.1. Goed om te weten in het algemeen</h2>
+<h3 id="411-onderscheid-lid-en-diens-beheerder">4.1.1. Onderscheid lid en diens beheerder</h3>
+<p>Om het mogelijk te maken dat ouders/voogden ook hun kinderen/pupillen als lid aan kunnen melden is er een verschil gemaakt tussen <strong>lid</strong> en diens <strong>beheerder</strong>. Uiteraard is het merendeel van de leden zijn hun eigen beheerder, maar het is dus goed om te realiseren dat hier dus een logisch onderscheid tussen wordt gemaakt.</p>
+<h3 id="412-je-kunt-alleen-wat-je-ook-mag">4.1.2. Je kunt alleen wat je ook mag</h3>
+<p>T.b.v. veiligheid kunt alleen maar processen starten of taken oppakken die je ook mag starten/oppakken.</p>
+<h3 id="413-processen-voor-meerdere-soorten-personen">4.1.3. Processen voor meerdere soorten personen</h3>
+<p>Sommige processen hebben taken voor verschillende soorten personen. Bijv. het aanmelden van een nieuw lid wordt door de beheerder van het lid gedaan, maar de secretaris doet daarna ook altijd een controle. Die controle taak kan de secretaris starten via menu <strong>Beschikbare taken</strong>. Pas als deze taak is afgerond is een lid echt aangemeld.</p>
+<h2 id="42-goed-om-te-weten-voor-bepaalde-processen">4.2. Goed om te weten voor bepaalde processen</h2>
+<h3 id="421-registreren">4.2.1. Registreren</h3>
+<p>Als een gebruiker nog niet bestaat in het systeem kan iedereen een nieuwe gebruiker registreren. Log hiervoor in met <strong>iedereen</strong> met als wachtwoord <strong>iedereen</strong> (later zal inloggen niet meer nodig zijn, maar voor nu is dit even de manier).</p>
+<p>Na registratie krijg je direct een email met een gegenereerd wachtwoord waarmee je als deze nieuwe gebruiker kunt inloggen. Dat wachtwoord is voor ons en het systeem onbekend, maar je doet er goed aan het te wijzigen. Mocht je het wachtwoord kwijt raken, kan de secretaris je een nieuw wachtwoord geven.</p>
+<h3 id="422-evenementen-bijv-competities">4.2.2. Evenementen (bijv. Competities)</h3>
+<p>Dit zijn de relevante processen:</p>
+<ul>
+<li><strong>Nieuw evenement</strong>: een nieuw evenement (bijv. een competitie dus) maken. In dit proces kun je ook ervoor kiezen om direct ook de deelnemers erbij te selecteren. <strong>Let op!!:</strong> dit is het enige moment dat de competitiecoördinator dit kan doen. Zo niet, dan moeten deelnemers zich zelf aanmelden. <br>Je hebt deze opties voor het veld <strong>Per</strong>:
+<ul>
+<li><code>bedrag per vaste deelnemer</code>: iedere vaste deelnemer krijgt het opgegeven bedrag gefactureerd.</li>
+<li><code>bedrag per evenement</code>: het opgegeven bedrag wordt verdeeld over alle vaste deelnemers. Bijv. bij een evenement van 100 euro met 4 vaste deelnemers krijgt iedere deelnemer een factuur van 25 euro.<br> <em>Reserve deelnemers worden nooit gefactureerd.</em></li>
+</ul>
+</li>
+<li><strong>Lid aanmelden voor evenement</strong>: hiermee kan een lid zich aanmelden voor een evenement. Dat kan alleen als:
+<ul>
+<li>het evenement nog niet gefactureerd kan worden en</li>
+<li>het lid zich niet al voor dit evenement heeft aangemeld.</li>
+</ul>
+</li>
+<li><strong>Evenement wijzigen</strong>: hiermee kan een evenement gewijzigd worden. Hiermee kun je ook aangeven of dit evenement gefactureerd mag worden. Let op: als het veld <strong>Kan gefactureerd worden</strong> op <code>Ja</code> staat, dan kunnen deelnemers zich niet meer aanmelden en zullen er bij de volgende facturatie ook facturen gestuurd worden.</li>
+</ul>
+<h3 id="423-abonnementen">4.2.3. Abonnementen</h3>
+<p>Het systeem is er deels al voor gereed gemaakt om het mogelijk te maken dat een lid meerdere abonnementen heeft. Echter in deze versie is dat nog niet helemaal gereed en zal het misgaan bij factureren als een lid 0 of meerdere abonnementen heeft. Je zult dan de fout <code>lid ... heeft niet precies één abonnement op ...</code> krijgen. In dat geval moet je het lid wijzigen zodanig dat deze precies 1 abonnement heeft. In een latere versie zal dit opgelost worden en kan een lid zonder problemen wel 0 of meerdere abonnementen hebben (als deze bestaan uiteraard).</p>
+<h3 id="424-facturen">4.2.4. Facturen</h3>
+<p>Met het systeem kun je ook facturen maken. Bijv. voor inschrijving, maand en jaar contributies en evenementen zoals bijv. competities.</p>
+<p>Als de penningmeester het Factureren proces uitvoert, geeft de penningsmeester een &quot;<strong>facturatie peildatum</strong>&quot; op. Dit bepaalt voor periodieke facturen de periode waarover gefactureerd wordt. Dus een willekeurige datum in een maand zal voor die maand de facturen doen. En en een willekeurige datum in een jaar de facturatie voor dat jaar. Niet periodieke facturen worden meteen gefactureerd, ongeacht de peildatum.</p>
+<p>Maandcontributies worden niet gemaild. Andere facturen wel.</p>
+<p>Iedereen kan zijn eigen facturen inzien. De penningmeester kan alle facturen inzien.</p>
+<p>Er wordt handmatig bijgehouden of je factuur betaald is. Het kan dus zijn dat je al wel betaald hebt, maar dat dit niet in het systeem te zien is.</p>
+<p>Voor bijzondere leden (trainers en ere leden) is het mogelijk om een afwijkende contributie in te voeren. Als deze afwijkende contributie weer leeg wordt gemaakt, valt het systeem terug naar de gebruikelijke contributie.</p>
+<p>Het is mogelijk om leden te &quot;pauzeren&quot;. Tijdens deze pauze krijgen zij ook een factuur, maar van 0 euro. Pauzeren kan enkel bij maandcontributies.</p>
+<p>Facturen voor evenementen worden altijd gemaild. Enkel vaste deelnemers krijgen facturen. Het bedrag is of een bedrag per (vaste) deelnemers, of een bedrag voor het hele evenement. In dat laatste geval wordt het bedrag verdeeld over alle (vaste) deelnemers.</p>
+<h3 id="425-leden-exporteren">4.2.5. Leden exporteren</h3>
+<p>Het geëxporteerde bestand kun je vinden onder menu <strong>Documenten</strong>.</p>
+<h3 id="426-parameters">4.2.6. Parameters</h3>
+<p>Het systeem kan geconfigureerd worden met allerlei soorten parameters. Bijv. de jeugd of senior contributie. Je moet altijd opgeven wanneer een aanpassing ingaat.</p>
+<p>Er zijn een aantal bijzondere parameters die wat meer uitleg vereisen</p>
+<h4 id="4261-parameter-factuurmail-template-en-losse-factuurmail-template">4.2.6.1. Parameter <code>factuurmail template</code> en <code>losse factuurmail template</code></h4>
+<p>Je kunt hiermee de inhoud van de mails bij de reguliere facturen en losse facturen aanpassen. Hier een voorbeeld van de <code>losse factuurmail template</code>:</p>
+<p><img src="img/2024-08-22-00-00-40.png" alt=""></p>
+<p>levert dat bijv. een volgend mailtje op:</p>
+<p><img src="img/2024-08-22-00-07-06.png" alt=""></p>
+<p>Zoals je ziet kun je eenvoudig HTML gebruiken en zogenoemde &quot;placeholders&quot; gebruiken. Die worden bij het versturen van de mail vervangen met diens werkelijke waarde. Je hebt de volgende (en meer kunnen op verzoek toegevoegd worden):</p>
+<ul>
+<li><code>@FORMELE_NAAM_LID</code>: wordt vervangen met de formele naam van het lid incl. aanhef. Dus bijv. <code>Dhr. Jan van der Broek</code>.</li>
+<li><code>@VOORNAAM_BEHEERDER</code></li>
+<li><code>@VOORNAAM_LID</code></li>
+<li><code>@OMSCHRIJVING_FACTUUR</code></li>
+<li><code>@FACTUUR_REGELS_TABEL</code>: wordt vervangen met een tabel van de factuurregels. Let op, deze tabel heeft al een lege regel ervoor en erna. Die moet je dus niet toevoegen.</li>
+<li><code>@OPMERKINGEN_FACTUUR</code></li>
+<li><code>@TOTAALBEDRAG</code></li>
+<li><code>@BANKREKENING_VERENIGING</code></li>
+<li><code>@NAAM_PENNINGEMEESTER</code></li>
+<li><code>@NAAM_ORGANISATIE</code></li>
+</ul>
+<h4 id="4262-parameter-beeindiging-mail-template">4.2.6.2. Parameter <code>beeindiging mail template</code></h4>
+<p>Dit werkt op dezelfde wijze maar dan zijn de volgende placeholders mogelijk:</p>
+<ul>
+<li><code>@FORMELE_NAAM_LID</code></li>
+<li><code>@VOORNAAM_LID</code></li>
+<li><code>@LID_NUMMER</code></li>
+<li><code>@EINDE_LIDMAATSCHAP</code></li>
+<li><code>@NAAM_ORGANISATIE</code></li>
+</ul>
+<h1 id="5-fouten-met-oplossingen">5. Fouten met oplossingen</h1>
+<p>Hieronder een lijst van fouten met bijbehorende oorzaak en oplossingen.</p>
+<table>
+<thead>
+<tr>
+<th>Tijdens</th>
+<th>Fout</th>
+<th>Oorzaak en oplossing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Factureren</td>
+<td><code>lid ... heeft niet precies één abonnement op ...</code></td>
+<td>Dit komt omdat een lid geen of meer dan 1 abonnement heeft. In de toekomst gaat dit ondersteund worden, maar tot die tijd moet je ervoor zorgen dat een lid maar 1 abonnement heeft. Bijv. met process <strong>Wijzig lid</strong>.</td>
+</tr>
+</tbody>
+</table>
+
+</body>
+</html>

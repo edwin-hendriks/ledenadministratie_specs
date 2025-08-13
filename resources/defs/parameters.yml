@@ -1,0 +1,47 @@
+lists: 
+  - key:    parameters
+    label:  Parameters
+    detail: parameter
+    entity: PARAMETER
+    filter: end > current_datetime()
+    roles:
+      - application_manager
+    search: 
+      - name
+      - description
+      - value
+    fields: &parameter_fields
+      - key: name
+        label: Name
+        path: name
+      - key: description
+        label: Description
+        path: description
+      - key: value
+        label: Value
+        path: value
+      - key: is_safe_to_change
+        label: Is Safe To Change
+        path: is_safe_to_change
+      - key: start
+        label: Start
+        path: start
+      - key: end
+        label: End
+        path: end
+details: 
+  - key:    parameter
+    label:  Parameter
+    entity: PARAMETER
+    sections:
+      - key:   main
+        type:  group
+        label: Parameter details
+        fields: *parameter_fields
+    links:
+      - key:    process.settings.parameters.update
+        ref:    process:settings.parameters.update
+        label:  Update parameters
+        icon:   SettingsTwoTone
+        submit:
+          parameter: "this"

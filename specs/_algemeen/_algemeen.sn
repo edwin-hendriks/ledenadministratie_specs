@@ -1,0 +1,40 @@
+reusable definitions
+
+/* DATE & TIME */ 
+
+"minimale datum" =
+    to_date('1970-01-01')
+
+"maximale datum" =
+    to_date('2100-01-01')
+
+"{d} op 0:00" =
+    to_datetime(to_text(d, 'uuuu-MM-dd') + 'T00:00')
+
+"begin van de maand van {datum}" =
+    to_date(to_text( datum , 'uuuu-MM' ) + '-01')
+
+"einde van de maand van {d}" =
+    to_date(to_text( d + to_period('1 month') , 'uuuu-MM' ) + '-01') - to_period('1 day')
+
+"begin van eerste maand na {d}" =
+    to_date(to_text( d + to_period('1 month') , 'uuuu-MM' ) + '-01')
+
+"begin van het jaar van {datum}" =
+    to_date('{to_integer(to_text(datum,'uuuu'))}' + '-01-01')
+
+"einde van het jaar van {datum}" =
+    to_date('{to_integer(to_text(datum,'uuuu'))}' + '-12-31')
+
+/* TEXT FORMATTERS */ 
+
+"{d} d-MMM-jjjj" =
+    to_text(d, 'd-MMM-uuuu', 'NL')
+
+"{n} euro" =
+    to_text(n, '€ #,###,##0.00', 'NL')
+
+/* TEXT CHECKERS */ 
+
+"{t} is leeg" description 'leeg of gevuld met lege tekst, bijv. 0 of meerdere spaties' = 
+    trimmed(t) == '' or not t exists

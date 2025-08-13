@@ -1,0 +1,17 @@
+with user test_secretaris
+start process with key lid.exporteren
+submit the only task
+{
+    teExporterenLeden: 'actieve leden',
+    title: 'export actieve leden'
+}
+process complete
+
+with user test_secretaris
+start process with key lid.exporteren
+submit the only task
+{
+    teExporterenLeden: 'alle leden',
+    title: 'export alle leden'
+}
+process complete

@@ -1,0 +1,46 @@
+process 'Nieuw lid' with key lid.nieuw.normaal with subject L.samenvatting
+
+description 'In dit proces wordt zowel een nieuw lid gemaakt als ook alvast een gebruiker met dezelfde gegevens als het lid, die de gegevens van dit lid kan beheeren. Deze gebruiker wordt wegens security initieel door dit proces op inactief gezet, maar kan met proces "Wijzig gebruiker" op actief worden gezet.'
+
+results in:
+    "nieuwe gebruiker die lid kan beheren"
+    and
+    "nieuw lid"
+
+
+"nieuwe gebruiker die lid kan beheren" =
+    one NIEUWE_BEHEERDER in USERS is created with:
+        email_address = input from LEDEN_BEHEERDER labeled 'Email-adres'
+        active        = false
+        given_name    = L.voornaam
+        family_name   = normalized_spaces('{L.tussenvoegsel otherwise ''} {L.achternaam}')
+        mobile_number = L.telefoon_1
+        password      = encode_password('{random_number(1000000000,9999999999)}')
+        username      = NIEUWE_BEHEERDER.email_address
+        ROLES         = ROLES[ name in ['beheerder', 'any_user'] ] otherwise error 'kon geen rol met de naam beheerder en of any_user vinden.'
+
+"nieuw lid" =
+    one L in LEDEN is created with:
+        aangemeld_per          = optional input from LEDEN_BEHEERDER default current_date()
+        bedrijfsnaam           = optional input from LEDEN_BEHEERDER
+        aanhef                 = optional input from LEDEN_BEHEERDER
+        voornaam               =          input from LEDEN_BEHEERDER
+        tussenvoegsel          = optional input from LEDEN_BEHEERDER
+        achternaam             =          input from LEDEN_BEHEERDER
+        straat                 =          input from LEDEN_BEHEERDER
+        huisnummer             =          input from LEDEN_BEHEERDER
+        postcode               =          input from LEDEN_BEHEERDER
+        plaats                 =          input from LEDEN_BEHEERDER
+        telefoon_1             =          input from LEDEN_BEHEERDER
+        telefoon_2             = optional input from LEDEN_BEHEERDER
+        geboortedatum          =          input from LEDEN_BEHEERDER
+        betalingsperiode       =          input from LEDEN_BEHEERDER
+        IBAN                   =          input from LEDEN_BEHEERDER
+        te_name_van_iban       =          input from LEDEN_BEHEERDER
+        start_lidmaatschap     =          input from LEDEN_BEHEERDER default current_date()
+        interne_opmerking      = optional input from LEDEN_BEHEERDER
+        afwijkende_contributie = optional input from LEDEN_BEHEERDER
+        ABONNEMENTEN           =          input from LEDEN_BEHEERDER
+        akkoord                = true
+        einde_lidmaatschap     = "maximale datum"
+        BEHEERDER              = NIEUWE_BEHEERDER

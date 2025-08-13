@@ -1,0 +1,241 @@
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.1.xsd">
+  <property name="key.type" value="VARCHAR(26)"/>
+  <property name="timestamp.type" value="java.sql.Types.TIMESTAMP_WITH_TIMEZONE"/>
+  <include file="classpath:liquibase/db.changelog-common.xml"/>
+
+  <changeSet id="0.9.13" author="edwin">
+    <createTable tableName="LA_LID">
+      <column name="id_" type="${key.type}">
+        <constraints nullable="false" primaryKey="true"/>
+      </column>
+      <column name="voornaam_" type="VARCHAR(255)"/>
+      <column name="tussenvoegsel_" type="VARCHAR(255)"/>
+      <column name="achternaam_" type="VARCHAR(255)"/>
+      <column name="straat_" type="VARCHAR(255)"/>
+      <column name="huisnummer_" type="VARCHAR(255)"/>
+      <column name="postcode_" type="VARCHAR(255)"/>
+      <column name="plaats_" type="VARCHAR(255)"/>
+      <column name="telefoon_1_" type="VARCHAR(255)"/>
+      <column name="telefoon_2_" type="VARCHAR(255)"/>
+      <column name="geboortedatum_" type="DATE"/>
+      <column name="bondsnr_" type="VARCHAR(255)"/>
+      <column name="betalingsperiode_" type="VARCHAR(255)"/>
+      <column name="iban_" type="VARCHAR(255)"/>
+      <column name="te_name_van_iban_" type="VARCHAR(255)"/>
+      <column name="akkoord_" type="BOOLEAN"/>
+      <column name="start_lidmaatschap_" type="DATE"/>
+      <column name="einde_lidmaatschap_" type="DATE"/>
+      <column name="is_gepauzeerd_" type="BOOLEAN"/>
+      <column name="inschrijving_gefactureerd_" type="BOOLEAN"/>
+      <column name="interne_opmerking_" type="VARCHAR(4000)"/>
+      <column name="afwijkende_contributie_" type="DECIMAL(12, 2)"/>
+      <column name="beheerder_id_" type="${key.type}"/>
+      <column name="creator_id_" type="${key.type}"/>
+      <column name="created_at_" type="${timestamp.type}"/>
+      <column name="modifier_id_" type="${key.type}"/>
+      <column name="modified_at_" type="${timestamp.type}"/>
+      <column name="publisher_id_" type="${key.type}"/>
+      <column name="published_at_" type="${timestamp.type}"/>
+    </createTable>
+    <createTable tableName="LA_FACTUUR">
+      <column name="id_" type="${key.type}">
+        <constraints nullable="false" primaryKey="true"/>
+      </column>
+      <column name="nummer_" type="VARCHAR(255)"/>
+      <column name="datum_" type="DATE"/>
+      <column name="verval_datum_" type="DATE"/>
+      <column name="periode_" type="VARCHAR(255)"/>
+      <column name="start_factuur_periode_" type="DATE"/>
+      <column name="eind_factuur_periode_" type="DATE"/>
+      <column name="hoeveel_maanden_lid_lid_was_" type="BIGINT"/>
+      <column name="lid_id_" type="${key.type}"/>
+      <column name="bedrag_" type="DECIMAL(10, 2)"/>
+      <column name="omschrijving_" type="VARCHAR(255)"/>
+      <column name="document_id_" type="${key.type}"/>
+      <column name="bestand_" type="JSON"/>
+      <column name="betaald_" type="BOOLEAN"/>
+      <column name="interne_opmerking_" type="VARCHAR(2000)"/>
+      <column name="creator_id_" type="${key.type}"/>
+      <column name="created_at_" type="${timestamp.type}"/>
+      <column name="modifier_id_" type="${key.type}"/>
+      <column name="modified_at_" type="${timestamp.type}"/>
+      <column name="publisher_id_" type="${key.type}"/>
+      <column name="published_at_" type="${timestamp.type}"/>
+    </createTable>
+    <createTable tableName="LA_COMPETITIE">
+      <column name="id_" type="${key.type}">
+        <constraints nullable="false" primaryKey="true"/>
+      </column>
+      <column name="titel_" type="VARCHAR(255)"/>
+      <column name="start_competitie_" type="DATE"/>
+      <column name="eind_competitie_" type="DATE"/>
+      <column name="bedrag_" type="DECIMAL(10, 2)"/>
+      <column name="creator_id_" type="${key.type}"/>
+      <column name="created_at_" type="${timestamp.type}"/>
+      <column name="modifier_id_" type="${key.type}"/>
+      <column name="modified_at_" type="${timestamp.type}"/>
+      <column name="publisher_id_" type="${key.type}"/>
+      <column name="published_at_" type="${timestamp.type}"/>
+    </createTable>
+    <createTable tableName="LA_AANMELDING">
+      <column name="id_" type="${key.type}">
+        <constraints nullable="false" primaryKey="true"/>
+      </column>
+      <column name="gefactureerd_" type="BOOLEAN"/>
+      <column name="lid_id_" type="${key.type}"/>
+      <column name="competitie_id_" type="${key.type}"/>
+      <column name="vast_of_reserve_" type="VARCHAR(255)"/>
+      <column name="creator_id_" type="${key.type}"/>
+      <column name="created_at_" type="${timestamp.type}"/>
+      <column name="modifier_id_" type="${key.type}"/>
+      <column name="modified_at_" type="${timestamp.type}"/>
+      <column name="publisher_id_" type="${key.type}"/>
+      <column name="published_at_" type="${timestamp.type}"/>
+    </createTable>
+    <createTable tableName="LA_PARAMETER">
+      <column name="id_" type="${key.type}">
+        <constraints nullable="false" primaryKey="true"/>
+      </column>
+      <column name="name_" type="VARCHAR(32)"/>
+      <column name="description_" type="VARCHAR(255)"/>
+      <column name="value_" type="VARCHAR(255)"/>
+      <column name="is_safe_to_change_" type="BOOLEAN"/>
+      <column name="start_" type="${timestamp.type}"/>
+      <column name="end_" type="${timestamp.type}"/>
+      <column name="creator_id_" type="${key.type}"/>
+      <column name="created_at_" type="${timestamp.type}"/>
+      <column name="modifier_id_" type="${key.type}"/>
+      <column name="modified_at_" type="${timestamp.type}"/>
+      <column name="publisher_id_" type="${key.type}"/>
+      <column name="published_at_" type="${timestamp.type}"/>
+    </createTable>
+    <addForeignKeyConstraint constraintName="FK_LA_LID_BEHEERDER" baseTableName="LA_LID" baseColumnNames="beheerder_id_" referencedTableName="SYS_USER" referencedColumnNames="id_"/>
+    <addForeignKeyConstraint constraintName="FK_LA_LID_CREATOR" baseTableName="LA_LID" baseColumnNames="creator_id_" referencedTableName="SYS_USER" referencedColumnNames="id_"/>
+    <addForeignKeyConstraint constraintName="FK_LA_LID_MODIFIER" baseTableName="LA_LID" baseColumnNames="modifier_id_" referencedTableName="SYS_USER" referencedColumnNames="id_"/>
+    <addForeignKeyConstraint constraintName="FK_LA_LID_PUBLISHER" baseTableName="LA_LID" baseColumnNames="publisher_id_" referencedTableName="SYS_USER" referencedColumnNames="id_"/>
+    <addForeignKeyConstraint constraintName="FK_LA_FACTUUR_LID" baseTableName="LA_FACTUUR" baseColumnNames="lid_id_" referencedTableName="LA_LID" referencedColumnNames="id_"/>
+    <addForeignKeyConstraint constraintName="FK_LA_FACTUUR_DOCUMENT" baseTableName="LA_FACTUUR" baseColumnNames="document_id_" referencedTableName="SYS_DOCUMENT" referencedColumnNames="id_"/>
+    <addForeignKeyConstraint constraintName="FK_LA_FACTUUR_CREATOR" baseTableName="LA_FACTUUR" baseColumnNames="creator_id_" referencedTableName="SYS_USER" referencedColumnNames="id_"/>
+    <addForeignKeyConstraint constraintName="FK_LA_FACTUUR_MODIFIER" baseTableName="LA_FACTUUR" baseColumnNames="modifier_id_" referencedTableName="SYS_USER" referencedColumnNames="id_"/>
+    <addForeignKeyConstraint constraintName="FK_LA_FACTUUR_PUBLISHER" baseTableName="LA_FACTUUR" baseColumnNames="publisher_id_" referencedTableName="SYS_USER" referencedColumnNames="id_"/>
+    <addForeignKeyConstraint constraintName="FK_LA_COMPETITIE_CREATOR" baseTableName="LA_COMPETITIE" baseColumnNames="creator_id_" referencedTableName="SYS_USER" referencedColumnNames="id_"/>
+    <addForeignKeyConstraint constraintName="FK_LA_COMPETITIE_MODIFIER" baseTableName="LA_COMPETITIE" baseColumnNames="modifier_id_" referencedTableName="SYS_USER" referencedColumnNames="id_"/>
+    <addForeignKeyConstraint constraintName="FK_LA_COMPETITIE_PUBLISHER" baseTableName="LA_COMPETITIE" baseColumnNames="publisher_id_" referencedTableName="SYS_USER" referencedColumnNames="id_"/>
+    <addForeignKeyConstraint constraintName="FK_LA_AANMELDING_LID" baseTableName="LA_AANMELDING" baseColumnNames="lid_id_" referencedTableName="LA_LID" referencedColumnNames="id_"/>
+    <addForeignKeyConstraint constraintName="FK_LA_AANMELDING_COMPETITIE" baseTableName="LA_AANMELDING" baseColumnNames="competitie_id_" referencedTableName="LA_COMPETITIE" referencedColumnNames="id_"/>
+    <addForeignKeyConstraint constraintName="FK_LA_AANMELDING_CREATOR" baseTableName="LA_AANMELDING" baseColumnNames="creator_id_" referencedTableName="SYS_USER" referencedColumnNames="id_"/>
+    <addForeignKeyConstraint constraintName="FK_LA_AANMELDING_MODIFIER" baseTableName="LA_AANMELDING" baseColumnNames="modifier_id_" referencedTableName="SYS_USER" referencedColumnNames="id_"/>
+    <addForeignKeyConstraint constraintName="FK_LA_AANMELDING_PUBLISHER" baseTableName="LA_AANMELDING" baseColumnNames="publisher_id_" referencedTableName="SYS_USER" referencedColumnNames="id_"/>
+    <addForeignKeyConstraint constraintName="FK_LA_PARAMETER_CREATOR" baseTableName="LA_PARAMETER" baseColumnNames="creator_id_" referencedTableName="SYS_USER" referencedColumnNames="id_"/>
+    <addForeignKeyConstraint constraintName="FK_LA_PARAMETER_MODIFIER" baseTableName="LA_PARAMETER" baseColumnNames="modifier_id_" referencedTableName="SYS_USER" referencedColumnNames="id_"/>
+    <addForeignKeyConstraint constraintName="FK_LA_PARAMETER_PUBLISHER" baseTableName="LA_PARAMETER" baseColumnNames="publisher_id_" referencedTableName="SYS_USER" referencedColumnNames="id_"/>
+  </changeSet>
+
+  <changeSet id="1.0.3" author="edwin">
+    <addColumn tableName="LA_LID">
+      <column name="nummer_" type="VARCHAR(255)"/>
+      <column name="aanhef_" type="VARCHAR(255)"/>
+      <column name="bedrijfsnaam_" type="VARCHAR(255)"/>
+      <column name="aangemeld_per_" type="DATE"/>
+    </addColumn>
+    <createTable tableName="LA_LID_ABONNEMENTEN">
+      <column name="leden_id_" type="${key.type}"/>
+      <column name="abonnementen_id_" type="${key.type}"/>
+    </createTable>
+    <createTable tableName="LA_ABONNEMENT">
+      <column name="id_" type="${key.type}">
+        <constraints nullable="false" primaryKey="true"/>
+      </column>
+      <column name="titel_" type="VARCHAR(255)"/>
+      <column name="creator_id_" type="${key.type}"/>
+      <column name="created_at_" type="${timestamp.type}"/>
+      <column name="modifier_id_" type="${key.type}"/>
+      <column name="modified_at_" type="${timestamp.type}"/>
+      <column name="publisher_id_" type="${key.type}"/>
+      <column name="published_at_" type="${timestamp.type}"/>
+    </createTable>
+    <createTable tableName="LA_ABONNEMENT_VERSIE">
+      <column name="id_" type="${key.type}">
+        <constraints nullable="false" primaryKey="true"/>
+      </column>
+      <column name="abonnement_id_" type="${key.type}"/>
+      <column name="start_" type="${timestamp.type}"/>
+      <column name="einde_" type="${timestamp.type}"/>
+      <column name="eenmalig_bedrag_" type="DECIMAL(10, 2)"/>
+      <column name="jaarbedrag_tot_18_" type="DECIMAL(10, 2)"/>
+      <column name="jaarbedrag_" type="DECIMAL(10, 2)"/>
+      <column name="correct_" type="BOOLEAN"/>
+      <column name="creator_id_" type="${key.type}"/>
+      <column name="created_at_" type="${timestamp.type}"/>
+      <column name="modifier_id_" type="${key.type}"/>
+      <column name="modified_at_" type="${timestamp.type}"/>
+      <column name="publisher_id_" type="${key.type}"/>
+      <column name="published_at_" type="${timestamp.type}"/>
+    </createTable>
+    <createTable tableName="LA_FACTUURREGEL">
+      <column name="id_" type="${key.type}">
+        <constraints nullable="false" primaryKey="true"/>
+      </column>
+      <column name="omschrijving_" type="VARCHAR(255)"/>
+      <column name="eenheid_" type="VARCHAR(255)"/>
+      <column name="prijs_per_eenheid_" type="DECIMAL(10, 2)"/>
+      <column name="aantal_" type="BIGINT"/>
+      <column name="bedrag_" type="DECIMAL(10, 2)"/>
+      <column name="factuur_id_" type="${key.type}"/>
+      <column name="creator_id_" type="${key.type}"/>
+      <column name="created_at_" type="${timestamp.type}"/>
+      <column name="modifier_id_" type="${key.type}"/>
+      <column name="modified_at_" type="${timestamp.type}"/>
+      <column name="publisher_id_" type="${key.type}"/>
+      <column name="published_at_" type="${timestamp.type}"/>
+    </createTable>
+    <modifyDataType tableName="LA_FACTUUR" columnName="omschrijving_" newDataType="VARCHAR(1500)"/>
+    <dropColumn tableName="LA_FACTUUR">
+      <column name="hoeveel_maanden_lid_lid_was_"/>
+    </dropColumn>
+    <addColumn tableName="LA_FACTUUR">
+      <column name="opmerkingen_" type="VARCHAR(2000)"/>
+    </addColumn>
+    <renameColumn tableName="LA_FACTUUR" oldColumnName="periode_" newColumnName="betalingsperiode_"/>
+    <renameTable oldTableName="LA_COMPETITIE" newTableName="LA_EVENEMENT"/>
+    <addColumn tableName="LA_EVENEMENT">
+      <column name="kan_gefactureerd_worden_" type="BOOLEAN"/>
+    </addColumn>
+    <renameColumn tableName="LA_EVENEMENT" oldColumnName="start_competitie_" newColumnName="start_"/>
+    <renameColumn tableName="LA_EVENEMENT" oldColumnName="eind_competitie_" newColumnName="einde_"/>
+    <renameColumn tableName="LA_AANMELDING" oldColumnName="competitie_id_" newColumnName="evenement_id_"/>
+    <renameColumn tableName="LA_AANMELDING" oldColumnName="vast_of_reserve_" newColumnName="type_"/>
+    <addForeignKeyConstraint constraintName="FK_LA_LID_ABONNEMENTEN_LEDEN" baseTableName="LA_LID_ABONNEMENTEN" baseColumnNames="leden_id_" referencedTableName="LA_LID" referencedColumnNames="id_"/>
+    <addForeignKeyConstraint constraintName="FK_LA_LID_ABONNEMENTEN_ABONNEMENTEN" baseTableName="LA_LID_ABONNEMENTEN" baseColumnNames="abonnementen_id_" referencedTableName="LA_ABONNEMENT" referencedColumnNames="id_"/>
+    <addForeignKeyConstraint constraintName="FK_LA_ABONNEMENT_CREATOR" baseTableName="LA_ABONNEMENT" baseColumnNames="creator_id_" referencedTableName="SYS_USER" referencedColumnNames="id_"/>
+    <addForeignKeyConstraint constraintName="FK_LA_ABONNEMENT_MODIFIER" baseTableName="LA_ABONNEMENT" baseColumnNames="modifier_id_" referencedTableName="SYS_USER" referencedColumnNames="id_"/>
+    <addForeignKeyConstraint constraintName="FK_LA_ABONNEMENT_PUBLISHER" baseTableName="LA_ABONNEMENT" baseColumnNames="publisher_id_" referencedTableName="SYS_USER" referencedColumnNames="id_"/>
+    <addForeignKeyConstraint constraintName="FK_LA_ABONNEMENT_VERSIE_ABONNEMENT" baseTableName="LA_ABONNEMENT_VERSIE" baseColumnNames="abonnement_id_" referencedTableName="LA_ABONNEMENT" referencedColumnNames="id_"/>
+    <addForeignKeyConstraint constraintName="FK_LA_ABONNEMENT_VERSIE_CREATOR" baseTableName="LA_ABONNEMENT_VERSIE" baseColumnNames="creator_id_" referencedTableName="SYS_USER" referencedColumnNames="id_"/>
+    <addForeignKeyConstraint constraintName="FK_LA_ABONNEMENT_VERSIE_MODIFIER" baseTableName="LA_ABONNEMENT_VERSIE" baseColumnNames="modifier_id_" referencedTableName="SYS_USER" referencedColumnNames="id_"/>
+    <addForeignKeyConstraint constraintName="FK_LA_ABONNEMENT_VERSIE_PUBLISHER" baseTableName="LA_ABONNEMENT_VERSIE" baseColumnNames="publisher_id_" referencedTableName="SYS_USER" referencedColumnNames="id_"/>
+    <addForeignKeyConstraint constraintName="FK_LA_FACTUURREGEL_FACTUUR" baseTableName="LA_FACTUURREGEL" baseColumnNames="factuur_id_" referencedTableName="LA_FACTUUR" referencedColumnNames="id_"/>
+    <addForeignKeyConstraint constraintName="FK_LA_FACTUURREGEL_CREATOR" baseTableName="LA_FACTUURREGEL" baseColumnNames="creator_id_" referencedTableName="SYS_USER" referencedColumnNames="id_"/>
+    <addForeignKeyConstraint constraintName="FK_LA_FACTUURREGEL_MODIFIER" baseTableName="LA_FACTUURREGEL" baseColumnNames="modifier_id_" referencedTableName="SYS_USER" referencedColumnNames="id_"/>
+    <addForeignKeyConstraint constraintName="FK_LA_FACTUURREGEL_PUBLISHER" baseTableName="LA_FACTUURREGEL" baseColumnNames="publisher_id_" referencedTableName="SYS_USER" referencedColumnNames="id_"/>
+    <dropForeignKeyConstraint constraintName="FK_LA_AANMELDING_COMPETITIE" baseTableName="LA_AANMELDING"/>
+    <addForeignKeyConstraint constraintName="FK_LA_AANMELDING_EVENEMENT" baseTableName="LA_AANMELDING" baseColumnNames="evenement_id_" referencedTableName="LA_EVENEMENT" referencedColumnNames="id_"/>
+  </changeSet>
+
+  <changeSet id="1.0.6" author="edwin">
+  <modifyDataType tableName="LA_PARAMETER" columnName="value_" newDataType="VARCHAR(4000)"/>
+  <addColumn tableName="LA_LID">
+    <column name="correct_ingevoerd_" type="BOOLEAN"/>
+  </addColumn>
+
+  </changeSet>
+
+  <changeSet id="1.0.10" author="edwin">
+  <addColumn tableName="LA_EVENEMENT">
+    <column name="per_" type="VARCHAR(32)"/>
+  </addColumn>
+
+  </changeSet>
+
+</databaseChangeLog>

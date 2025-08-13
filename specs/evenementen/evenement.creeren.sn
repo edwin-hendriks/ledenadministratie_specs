@@ -1,0 +1,32 @@
+process 'Nieuw evenement' with key evenement.creeren
+
+results in:
+    "evenement is gecreeerd"
+    and
+    if   "keus van gebruiker" == 'nu zelf deelnemers selecteren'
+    then "deelnemers zijn geselecteerd"
+         and 
+         "er is aangegeven of er ook gefactureerd kan worden"
+
+"evenement is gecreeerd" =
+    one NIEUW_EVENEMENT in EVENEMENTEN is created with:
+        titel  = input from EVENEMENT_COORDINATOR
+        start  = input from EVENEMENT_COORDINATOR
+        einde  = input from EVENEMENT_COORDINATOR
+        bedrag = input from EVENEMENT_COORDINATOR
+        per    = input from EVENEMENT_COORDINATOR default 'bedrag per vaste deelnemer'
+    
+"keus van gebruiker" =
+    input from EVENEMENT_COORDINATOR
+    labeled 'Hoe wil je omgaan met de deelnemers?'
+    of type     ['nu zelf deelnemers selecteren', 'deelnemers melden zich zelf aan']
+    chosen from ['nu zelf deelnemers selecteren', 'deelnemers melden zich zelf aan']
+
+"deelnemers zijn geselecteerd" =
+    multiple NIEUWE_AANMELDING in AANMELDINGEN are created with:
+        EVENEMENT = NIEUW_EVENEMENT
+        LID       = input from EVENEMENT_COORDINATOR chosen from LEDEN[actief]
+        type      = input from EVENEMENT_COORDINATOR
+
+"er is aangegeven of er ook gefactureerd kan worden" =
+    NIEUW_EVENEMENT.kan_gefactureerd_worden = input from EVENEMENT_COORDINATOR

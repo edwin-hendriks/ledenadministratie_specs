@@ -1,0 +1,101 @@
+set datetime '2024-05-01T12:00:00Z'
+
+// ########## TESTGEVAL: NIEUW ABONNEMENT
+with user test_penningmeester
+start process with key abonnement.creeren
+{
+    titel          : 'Test abonnement',
+    eenmaligBedrag : '21',
+    jaarbedragTot18: '160',
+    jaarbedrag     : '240'
+}
+process complete
+// VERWACHT:  '2000-------------------- NEW (eb=17) -------------------------------------------2100 (max)
+let [av1start, av1einde, av1eenmaligBedrag] = the only {{{ SELECT AV.start, AV.einde, AV.eenmaligBedrag FROM AbonnementVersie AV WHERE AV.abonnement.titel = 'Test abonnement' }}}
+assert av1start == '1970-01-01T00:00:00Z'
+assert av1einde == '2100-01-01T00:00:00Z'
+assert av1eenmaligBedrag == 21
+
+
+// ########## TESTGEVAL: WIJZIG DAT ABONNEMENT MET DEZELFDE START
+with user test_penningmeester
+start process with key abonnement.wijzigen
+{
+    abonnement: {
+        label: 'Test abonnement'
+    }
+}
+submit the only task
+{
+    start          : '1970-01-01T00:00:00Z',
+    eenmaligBedrag : '22',
+    jaarbedragTot18: '160.00',
+    jaarbedrag     : '240.00',
+}
+process complete
+
+// VERWACHT:  `2000--------------------- UPDATED (eb=20) -------------------------------------------2100 (max)
+let [av1start, av1einde, av1eenmaligBedrag] = the only {{{ SELECT AV.start, AV.einde, AV.eenmaligBedrag FROM AbonnementVersie AV WHERE AV.abonnement.titel = 'Test abonnement' }}}
+assert av1start == '1970-01-01T00:00:00Z'
+assert av1einde == '2100-01-01T00:00:00Z'
+assert av1eenmaligBedrag == 22
+
+
+// ########## TESTGEVAL: WIJZIG LAATST GEWIJZIGDE ABONNEMENT MET NIEUWE START VER IN DE TOEKOMST
+with user test_penningmeester
+start process with key abonnement.wijzigen
+{
+    abonnement: {
+        label: 'Test abonnement'
+    }
+}
+submit the only task
+{
+    start          : '2050-01-01T00:00:00.000Z',
+    eenmaligBedrag : '23',
+    jaarbedragTot18: '160.00',
+    jaarbedrag     : '240.00',
+}
+process complete
+// VERWACHT:  `2000---- NEW (eb=20) -----------------------------------'50-------CHANGED (eb=30) -------2100 (max)
+let [av1, av2] = {{{ SELECT AV.start, AV.einde, AV.eenmaligBedrag FROM AbonnementVersie AV WHERE AV.abonnement.titel = 'Test abonnement' order by AV.start }}}
+let [av1start, av1einde, av1eenmaligBedrag] = av1
+let [av2start, av2einde, av2eenmaligBedrag] = av2
+assert av1start == '1970-01-01T00:00:00Z'
+assert av1einde == '2050-01-01T00:00:00Z'
+assert av1eenmaligBedrag == 22.0
+assert av2start == '2050-01-01T00:00:00Z'
+assert av2einde == '2100-01-01T00:00:00Z'
+assert av2eenmaligBedrag == 23.0
+
+
+// ########## TESTGEVAL: WIJZIG "HUIDIGE" (NEW (eb=22)).
+with user test_penningmeester
+start process with key abonnement.wijzigen
+{
+    abonnement: {
+        label: 'Test abonnement (vanaf: 01-jan-1970'
+    }
+}
+submit the only task
+{
+    start          : '2040-01-01T00:00:00.000Z',
+    eenmaligBedrag : '24.00',
+    jaarbedragTot18: '240.00',
+    jaarbedrag     : '160.00',
+}
+process complete
+// VERWACHT:  |`2000 ---- NEW (eb=22) ------ |'40 ----CHANGED-(eb=24)----- |'50 ------- EXISTING (eb=23) -------2100 (max)|
+let [av1, av2, av3] = {{{ SELECT AV.start, AV.einde, AV.eenmaligBedrag FROM AbonnementVersie AV WHERE AV.abonnement.titel = 'Test abonnement' order by AV.start }}}
+let [av1start, av1einde, av1eenmaligBedrag] = av1
+let [av2start, av2einde, av2eenmaligBedrag] = av2
+let [av3start, av3einde, av3eenmaligBedrag] = av3
+assert av1start == '1970-01-01T00:00:00Z'
+assert av1einde == '2040-01-01T00:00:00Z'
+assert av1eenmaligBedrag == 22.0
+assert av2start == '2040-01-01T00:00:00Z'
+assert av2einde == '2050-01-01T00:00:00Z'
+assert av2eenmaligBedrag == 24.0
+assert av3start == '2050-01-01T00:00:00Z'
+assert av3einde == '2100-01-01T00:00:00Z'
+assert av3eenmaligBedrag == 23.0

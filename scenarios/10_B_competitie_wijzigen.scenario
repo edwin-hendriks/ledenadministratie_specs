@@ -1,0 +1,19 @@
+with user test_evenement_coord
+start process with key evenement.wijzigen
+{
+    evenement: {
+        label: 'NJC test case 1.1'
+    }
+}
+
+submit the only task
+{
+    titel: 'NJC test case 1.1 gewijzigd',
+    start: '2023-03-12',
+    einde: '2023-10-21',
+    bedrag: 123.45,
+    per: 'bedrag per vaste deelnemer',
+    kanGefactureerdWorden: 'true'
+}
+
+process complete

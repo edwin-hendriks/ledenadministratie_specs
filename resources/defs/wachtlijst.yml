@@ -1,0 +1,130 @@
+lists:
+  - key:    leden_op_wachtlijst
+    entity: LID
+    detail: lid_op_wachtlijst
+    label:  Leden op wachtlijst
+    roles:
+      - penningmeester
+      - secretaris
+    filter: start_lidmaatschap does not exist and einde_lidmaatschap > current_date()
+    search:
+      - voornaam        
+      - achternaam      
+      - tussenvoegsel     
+      - straat          
+      - huisnummer      
+      - postcode        
+      - plaats          
+      - telefoon_1      
+      - telefoon_2      
+      - BEHEERDER.email_address
+      - bedrijfsnaam
+      - bondsnr         
+      - betalingsperiode
+      - interne_opmerking
+    fields: &ledenvelden
+      - key  : nummer
+        path : nummer
+        label: nummer
+      - key  : aanhef
+        path : aanhef
+        label: aanhef
+      - key  : voornaam
+        path : voornaam
+        label: voornaam
+      - key  : tussenvoegsel
+        path : tussenvoegsel
+        label: tussenvoegsel
+      - key  : achternaam
+        path : achternaam
+        label: achternaam
+      - key  : straat
+        path : straat
+        label: straat
+      - key  : huisnummer
+        path : huisnummer
+        label: huisnummer
+      - key  : postcode
+        path : postcode
+        label: postcode
+      - key  : plaats
+        path : plaats
+        label: plaats
+      - key  : telefoon_1
+        path : telefoon_1
+        label: telefoon 1
+      - key  : telefoon_2
+        path : telefoon_2
+        label: telefoon 2
+      - key  : email_address
+        path : BEHEERDER.email_address
+        label: e-mailadres
+      - key  : bedrijfsnaam
+        path : bedrijfsnaam
+        label: bedrijfsnaam
+      - key  : bondsnr
+        path : bondsnr
+        label: bondsnr
+      - key  : geboortedatum
+        path : geboortedatum
+        label: geboortedatum
+      - key  : start_lidmaatschap
+        path : start_lidmaatschap
+        label: start lidmaatschap
+      - key  : einde_lidmaatschap
+        path : einde_lidmaatschap
+        label: einde lidmaatschap
+      - key  : betalingsperiode
+        path : betalingsperiode
+        label: betalingsperiode
+      - key  : IBAN
+        path : IBAN
+        label: IBAN
+      - key  : te_name_van_iban
+        path : te_name_van_iban
+        label: te_name_van_iban
+      - key  : akkoord
+        path : akkoord
+        label: akkoord
+      - key  : interne_opmerking
+        path : interne_opmerking
+        label: interne opmerking
+      - key  : aangemeld_per
+        path : aangemeld_per
+        label: aangemeld per
+      - key  : aangemaakt
+        path : created_at
+        label: aangemaakt
+      - key  : aangemaakt_door
+        path : CREATOR
+        label: aangemaakt door
+      - key  : gewijzigd
+        path : modified_at
+        label: gewijzigd
+      - key  : gewijzigd_door
+        path : MODIFIER
+        label: gewijzigd door
+
+details:
+  - key:    lid_op_wachtlijst
+    label:  Lid op wachtlijst
+    entity: LID
+    roles:
+      - penningmeester
+      - secretaris
+    sections:
+      - key:   wachtlijst_lid_details
+        type:  group
+        label: Wachtlijst lid details
+        fields: *ledenvelden
+    links:
+      - key:    Nieuw_lid
+        ref:    process:lid.aanmelden
+        label:  Aanmelding nieuw lid
+        icon:   PersonAddSharp
+      - key:    Wijziging_lid
+        ref:    process:lid.wijzigen
+        label:  wijzigen gegevens
+        icon:   Edit
+        submit:   
+          lid: "this"

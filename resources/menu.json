@@ -1,0 +1,179 @@
+[
+    {
+      "key":  "process.start",
+      "ref":  "default:start"
+    },
+    {
+      "type": "group",
+      "key": "workflow",
+      "label": "Workflow",
+      "children": [
+        {
+          "key": "tasks.assigned",
+          "ref": "default:tasks.assigned",
+          "roles": ["penningmeester", "secretaris"]  
+        },  
+        {
+          "key": "tasks.group",
+          "ref": "default:tasks.group",
+          "roles": ["penningmeester", "secretaris"]
+        },
+        {
+          "key":  "tasks.transferable",
+          "ref":  "default:tasks.transferable",
+          "roles": ["admin", "application_manager"]
+        },
+        {
+          "key":  "tasks.all",
+          "ref":  "default:tasks.all",
+          "roles": ["admin"]
+        },
+        {
+          "key":  "processes.active.all",
+          "ref":  "default:processes.active.all",
+          "roles": ["admin"]
+        },
+        {
+          "key":  "deployments.active",
+          "ref":  "default:deployments.active",
+          "roles": ["admin"]
+        }
+      ]
+    }, 
+    {
+      "type": "group",
+      "key": "leden",
+      "label": "Leden",
+      "children": [
+        {
+          "key":        "list.leden",
+          "ref":        "list:leden",
+          "roles":      ["penningmeester", "secretaris"],
+          "label":      "Leden",
+          "icon":       "PersonOutlineOutlined",
+          "activeIcon": "Person"
+        },
+        {
+          "key":        "list.oude_leden",
+          "ref":        "list:oude_leden",
+          "roles":      ["penningmeester", "secretaris"],
+          "label":      "Oude leden",
+          "icon":       "PersonOffOutlined",
+          "activeIcon": "PersonOff"
+        },
+        {
+          "key":        "list.leden_op_wachtlijst",
+          "ref":        "list:leden_op_wachtlijst",
+          "roles":      ["penningmeester", "secretaris"],
+          "label":      "Wachtlijst",
+          "icon":       "PersonAddAltOutlined",
+          "activeIcon": "PersonAddAlt1"
+        },
+        {
+          "key":        "list.mijn_leden_gegevens",
+          "ref":        "list:mijn_leden_gegevens",
+          "roles":      ["beheerder"],
+          "label":      "Mijn leden",
+          "icon":       "PeopleOutlineOutlined",
+          "activeIcon": "People"
+        },
+        {
+          "key":        "list.evenementen",
+          "ref":        "list:evenementen",
+          "roles":      ["beheerder", "evenement_coordinator"],
+          "label":      "evenementen",
+          "icon":       "SportsTennis",
+          "activeIcon": "SportsTennis"
+        }    
+      ]
+    },
+    {
+      "type": "group",
+      "key": "financien",
+      "label": "financiën",
+      "children": [
+        {
+          "key":        "list.abonnementen",
+          "ref":        "list:abonnement_versies",
+          "roles":      ["penningmeester", "secretaris"],
+          "label":      "Abonnementen",
+          "icon":       "FontDownloadOutlined",
+          "activeIcon": "FontDownload"
+        },
+        {
+          "key":        "list.facturen",
+          "ref":        "list:facturen",
+          "roles":      ["penningmeester", "secretaris"],
+          "label":      "Facturen",
+          "icon":       "EuroSymbol",
+          "activeIcon": "EuroSymbol"
+        },
+        {
+          "key":        "list.mijn_facturen",
+          "ref":        "list:mijn_facturen",
+          "roles":      ["beheerder"],
+          "label":      "Mijn facturen",
+          "icon":       "EuroSymbol",
+          "activeIcon": "EuroSymbol"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "key": "overig",
+      "label": "overig",
+      "children": [
+        {
+          "key":        "documents",
+          "ref":        "default:documents",
+          "roles":      ["penningmeester", "secretaris", "admin"]
+        },
+        {
+          "key":        "list.users",
+          "ref":        "list:users",
+          "roles":      ["application_manager", "user_admin"],
+          "label":      "Gebruikers",
+          "icon":       "AccountBox",
+          "activeIcon": "AccountBox"
+        },
+        {
+          "type"      : "cascading",
+          "key"       : "menugroup.links",
+          "label"     : "Snelkoppelingen",
+          "icon"      : "InsertLink",
+          "activeIcon": "InsertLink",
+          "roles"     : ["secretaris", "penningmeester", "evenement_coordinator", "admin", "application_manager"],
+          "children"  : [
+            {
+              "key"       : "external.handleiding",
+              "label"     : "Handleiding",
+              "icon"      : "QuestionMark",
+              "activeIcon": "QuestionMark",
+              "href"      : "handleiding.html"
+            },
+            {
+              "key"       : "external.changelog",
+              "label"     : "Wijzigingen",
+              "icon"      : "ManageHistory",
+              "activeIcon": "ManageHistory",
+              "href"      : "CHANGELOG.html"
+            },
+            {
+              "key"       : "external.roadmap",
+              "label"     : "Toekomstige wijzigingen",
+              "icon"      : "Update",
+              "activeIcon": "Update",
+              "href"      : "ROADMAP.html"
+            },
+            {
+              "key"       : "external.mail",
+              "label"     : "Pluumke webmail",
+              "icon"      : "EmailOutlined",
+              "activeIcon": "Email",
+              "href"      : "https://web0094.zxcs.nl/roundcube"
+            }
+          ]
+        }    
+      ]
+    }
+]
